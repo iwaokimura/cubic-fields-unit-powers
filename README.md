@@ -17,7 +17,7 @@ about integral points of a plane curve `C_q` of degree `2q` and genus
 `C(q-1,2)`, determines `n(b)` for `|b| <= 10^30`, determines the rational
 points of `C_4` by quadratic Chabauty (and, independently, its integral points
 by elliptic logarithms), and shows that `K_{-1} = K_5` is the only
-coincidence `K_b = K_c` that does not involve a parameter beyond `10^30`.
+coincidence `K_b = K_c` with `b != c`.
 
 These scripts are the computations behind the numerical statements in the
 paper. **They verify; they do not prove** -- except where the paper says
@@ -92,8 +92,14 @@ internal research log and can be ignored.
 
 ## What each script checks
 
-Section and theorem numbers refer to the arXiv version of the paper,
-[arXiv:2611.07333v1](https://arxiv.org/abs/2611.07333v1).
+Section and theorem numbers refer to the revised version of the paper (to
+appear as arXiv:2611.07333v3). They agree with
+[arXiv:2611.07333v1](https://arxiv.org/abs/2611.07333v1) and v2 except in
+Section 7, which gained Proposition 7.2 and Corollary 7.3, and in Section 10,
+where Proposition 10.17 and Corollary 10.18 were Proposition 10.20 and
+Corollary 10.21, and Lemma 10.19, Proposition 10.20 and Theorem 10.21 are new
+(they replace Lemma 10.17 and Corollary 10.18 of v1 and v2). Section 9.7 and
+Remark 9.12 were added in v2.
 
 ### The E020–E040 suite: geometry of the curves, the sweep, and the dictionary
 
@@ -264,12 +270,13 @@ The dictionary from `C_4(Q)` back to `b`, the Mordell–Weil sieve experiments, 
 
 ### Isomorphisms between the fields `K_b` (Section 10, Theorem E and Theorem B(iv))
 
-Which powers of `eta_b` have the minimal polynomial of another `eta_c`, and hence when `K_b = K_c`. Both scripts work in exact integer and rational arithmetic; floating point only proposes a candidate (a root, an angle), which is then verified by a sign change or an interval inequality.
+Which powers of `eta_b` have the minimal polynomial of another `eta_c`, and hence when `K_b = K_c`. All three scripts work in exact integer and rational arithmetic; floating point only proposes a candidate (a root, an angle), which is then verified by a sign change or an interval inequality.
 
 | script | checks |
 | --- | --- |
 | `check-field-iso.gp` | E138: the integer roots of `P_m(b) = F_m(3(b+1), 3(b^2+b+1))` for `2 <= m <= 30` (only `b = -1` with `m = 4`, i.e. `eta_{-1}^4 = eta_5`), the powers of `eta_0` of family type for the six `b` with `n(b) >= 3` (`eta_0` is chosen exactly, as the `n(b)`-th root of `eta_b` of norm +1), and a `polredabs` collision search for `\|b\| <= 1000` with a positive control |
-| `check-two-logs.gp` | E139/E140: the exponents `m >= 31` for every `b != 0, 1`, through Laurent-Mignotte-Nesterenko, Theoreme 3 -- the identity, the constants of the angle lemmas, the three regions where the lower bound already excludes `m`, and the per-`b` continued-fraction certificate for all 325997 parameters with `\|b\| < 163000` (in two blocks for `b = -1`); and (E152) the region `m >= 6082138`, `log lambda >= log 1.3247` for an arbitrary unit `lambda > 1` (Proposition 10.20), which gives `n(b) < 6082138` for every `b` (Corollary 10.21, Theorem B(iv)), with a check that the corner `6082138 - 1` fails. About three minutes |
+| `check-two-logs.gp` | E139/E140: the exponents `m >= 31` for every `b != 0, 1`, through Laurent-Mignotte-Nesterenko, Theoreme 3 -- the identity, the constants of the angle lemmas, the three regions where the lower bound already excludes `m`, and the per-`b` continued-fraction certificate for all 325997 parameters with `\|b\| < 163000` (in two blocks for `b = -1`); and (E152) the region `m >= 6082138`, `log lambda >= log 1.3247` for an arbitrary unit `lambda > 1` (Proposition 10.17), which gives `n(b) < 6082138` for every `b` (Corollary 10.18, Theorem B(iv)), with a check that the corner `6082138 - 1` fails. About three minutes |
+| `check-e164-fieldcoinc.gp` | E164: the only coincidence `K_b = K_b'` (`b != b'`, both `!= 0, 1`) is `K_{-1} = K_5` (Theorem 10.21, Theorem E(iii)). (G) the numerical constants of Lemma 10.19 (gap principle `j2 > 0.17377 U1^(1/2)` for two family-type powers of the fundamental unit) and the bound `|b1| < 2.1 * 10^7`; (P) the `b` with `n(b)` even and `|b| < 2.1 * 10^7` from the Pell parametrization of paper 1 (24 values, brute-force control for `|b| <= 3000`), plus `b = 3`; (U) the fundamental unit of each of the 25 fields, computed by taking `p`-th roots while they exist (Smyth bounds `p`), so `n(b)` is an output; (S) for each field, the exact scan `j <= J` and the best-approximation certificate for `J < j < 6082138` (Proposition 10.20): only `j = n(b)` is of family type, and `j = 1, 4` for `K_5`; (D) the 25 fields are pairwise distinct. About one second |
 
 ### The library
 

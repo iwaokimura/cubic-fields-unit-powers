@@ -34,7 +34,7 @@
 \\      for m >= 124, lam^m >= rho^124 > 10^15 and (B), (C) hold with l = log lam >= log 1.3247.
 \\      Region IV: G(m, l) > 0 for all m >= M0 = 6082138 and l >= log 1.3247.  Hence lam^m of
 \\      h-type forces m < M0; with lam = eta_0 and m = n(b): n(b) < 6082138 for every b != 0, 1.
-\\      Paper 2, Section 10 (Proposition 10.20 and Corollary 10.21; Theorem B(iv)).
+\\      Paper 2, Section 10 (Proposition 10.17 and Corollary 10.18; Theorem B(iv)).
 
 if(default(parisize) < 800000000, default(parisize, 800000000));
 
