@@ -5,7 +5,7 @@
 \\ WHAT IS BEING DONE.  E113 computed X(Q_13)_U = 125 points, of which 9 are
 \\ C_4(Q) and 116 are not accounted for.  This script rules the 116 out, using
 \\ no further p-adic cohomology -- only the degree-2 map to an elliptic curve
-\\ and a sieve that was run four years of experiments ago.
+\\ and the Mordell-Weil sieve of E054.
 \\
 \\ (a) E037/E040: C_4 : w^4-6(t-1)^2w^2+27t(t^3-4) = 0 has the sigma-quotient
 \\     H : v^2 = f(t) = -18t^4-36t^3+54t^2+72t+9,  u = w^2 = 3(t-1)^2 + v,

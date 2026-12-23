@@ -1,5 +1,5 @@
 r"""
-integrals --- E048 Phase 3 (E060, E062): tiny integrals and
+integrals --- E048 (E060, E062): tiny integrals and
 Coleman integrals, including endpoints in bad residue disks.
 
 Source: J. S. Balakrishnan and J. Tuitman, *Explicit Coleman integration for
@@ -50,8 +50,8 @@ from padic.points import CurvePoint, LocalExpansion, ramification_index
 # --------------------------------------------------------------- precision
 
 def _floorlog(n, p):
-    """floor(log_p(n)) for an integer n >= 1, exactly.  (Until 2026-11-04 this
-    was floor(log(float(n), float(p))), which is m - 1 at some exact powers
+    """floor(log_p(n)) for an integer n >= 1, exactly.  (An earlier version used
+    floor(log(float(n), float(p))), which is m - 1 at some exact powers
     n = p^m: log(3.0**5, 3.0) = 4.999...)"""
     n, p = ZZ(n), ZZ(p)
     m, q = ZZ(0), p
@@ -74,7 +74,7 @@ def _phi_min_from(l, e, p, mmax=200):
     i >= l is attained at i = l or at one of those jump points, and
     phi(p^{m+1} - 1) - phi(p^m - 1) = p^m (p - 1)/e - 1 is >= 0 as soon as
     p^m (p - 1) >= e, and increasing in m from then on, so the scan stops at
-    the first jump point beyond l with that property.  (Until 2026-11-04 this evaluated i = p^m, one step too late,
+    the first jump point beyond l with that property.  (An earlier version evaluated i = p^m, one step too late,
     which overstates the minimum by 1/e when it falls at a jump; at the
     parameters of the paper -- p = 13, e = 1 and e = 104, N = 12, ..., 22 --
     the truncation tprec_for() and nu1 were unaffected.)

@@ -15,7 +15,7 @@
 \\ -- and it was never carried out.  Only five of the nine points appeared in
 \\ E040(c)'s table.  This script carries it out for all nine.
 \\
-\\ AND A CORRECTION OF E115'S STATEMENT (user, 2026-08-18).  E115 wrote the
+\\ AND A CORRECTION OF E115'S STATEMENT.  E115 wrote the
 \\ theorem for "Umemoto's range", meaning the range b < -1 or b > 2 of
 \\ Umemoto's observation.  The paper's standing convention is WIDER: paper 1,
 \\ Section 1.1, "disc(f_b) < 0 if
@@ -31,8 +31,6 @@
 \\ system.  Dividing it out leaves the three QUARTICS g1,g2,g3 used below, and
 \\ the map they give is birational onto the plane quartic C_4, with
 \\        X = g1/g3,  Y = g2/g3,  t = X - Y - 1,  w = Y + 1 .
-\\ (Corrected 2026-08-29: this comment
-\\ said "three quartic adjoints", which is the same slip paper2 \S9.4 had.)
 \\ So the fibre over (t,w) is cut out by g1 - (t+w) g3 = g2 - (w-1) g3 = 0 on
 \\ C.  Two things have to be handled: the resultant in A degenerates to 0 for
 \\ t = -1 (the two curves share a component, and one takes their gcd instead),
@@ -203,10 +201,10 @@ check(hits == [-75, -3, 5, 96],
           "the theorem is what makes it unconditional in b"));
 
 print("========================================================================");
-print("   THEOREM CANDIDATE E, corrected statement:");
+print("   THEOREM, corrected statement:");
 print("     For an integer b with b != 0, 1, one has 4 | n(b) if and only if");
 print("     b = -75, -3, 5 or 96.");
-print("   Status [T(CAS)] since E120 (this line said [E] when E117 was written).");
+print("   Status [T(CAS)] (E120).");
 print("   The sieve (E115) and the rank (E051, E116) were already [T(CAS)];");
 print("   E120 closed the quadratic Chabauty step's tail estimate, so the CAS");
 print("   steps are the p-adic computation and the third-party regular model.");

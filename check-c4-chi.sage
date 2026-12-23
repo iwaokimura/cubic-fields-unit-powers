@@ -182,7 +182,7 @@ def main():
          "carries it) folded together with the sign in [CG89 Prop 1.2].  It is "
          "a binary choice, and E065(b)'s spare equation decides it: the "
          "height system is over-determined by one, so only one sign can be "
-         "consistent.  That is Phase 5's job, not this section's.")
+         "consistent.  That is decided in check-c4-phase5.sage, not here.")
 
     print("=" * 72)
     print("E086 GATE: %s   (%d failures, %.0f s)"

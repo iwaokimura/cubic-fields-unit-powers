@@ -1,4 +1,8 @@
-# check-phase4-height.sage --- E065 (E048 Phase 4) GATE, part 9.
+# check-phase4-height.sage --- E065: the local height, part 9.
+#
+# NB: the numbers of [BDM+19] in this file, and every formula called "printed",
+# are those of arXiv:1711.05846v1; where this file finds such a formula wrong,
+# the published version (Ann. of Math. 189 (2019)) corrects it.
 #
 # E074.  Lemma 5.4 of [BDM+19]: the local height itself,
 #
@@ -26,7 +30,7 @@
 #   g_x - Omega_x^T Z s_2 Omega_x - gamma - beta^T Omega_x  in  K[[t_x]],
 #
 # not the printed one.  This settles the question E071 left [OPEN] about the
-# correction in QCMod's hodge.m; it was derived before that code was reread.
+# correction in QCMod's hodge.m; it was derived independently of that code.
 #
 #   (1) THE Fil^0 SUBBUNDLE CONDITION, exactly and over Q, at every place of D,
 #       for both solves.  The pair produced by the PRINTED condition must FAIL
@@ -42,7 +46,7 @@
 #       NEGATIVE CONTROLS: the naive reading (s_2 = the first g coordinates,
 #       dot product) must break it, and E070's cup-product reading is reported
 #       for comparison -- it is invariant too, so invariance does not decide
-#       between it and ours; the dual basis of §4.2 does, and E075 will settle
+#       between it and ours; the dual basis of §4.2 does, and E075 checks
 #       it against published values.
 #   (4) theta AS A POWER SERIES against theta point by point, at two points of
 #       a residue disk.  The series route uses (24) and the expansion of

@@ -10,7 +10,7 @@ WHY THIS AND NOT SOMETHING CHEAPER.  (B5), the observation of E088/E098 that
 lambda vanishes at every one of the nine rational points, says precisely that
 the rational points impose NO condition on b.  That is why b had to be computed
 and why none of them can test it.  The two computations here share the curve,
-the prime and the phase-4 basis, and NOTHING else: different affine curve
+the prime and the phase4_basis() basis, and NOTHING else: different affine curve
 (r enlarged by (x-1) against (x+1/11)), different differential, different
 Frobenius matrix, different endpoints.
 
@@ -309,7 +309,7 @@ def main():
     check(vd >= prec,
           "the two agree to p^%s, where p^%d was certified.  Coleman-Gross's "
           "pairing IS symmetric, and the two sides of this identity share the "
-          "curve, the prime and the phase-4 basis and nothing else: different "
+          "curve, the prime and the phase4_basis() basis and nothing else: different "
           "affine curve, different differential, different Frobenius matrix, "
           "different endpoints.  This is the only external test of b there is"
           % (vd, prec))
@@ -321,11 +321,11 @@ def main():
     print()
 
     # ------------------------------------------------------------ group (5)
-    print("(5) WHAT REMAINS")
+    print("(5) THE REMAINING STEP")
     info("Nothing in the inputs.  B_P is complete and checked, rho is a known "
          "function on all twenty-one residue disks (E098, E099), Upsilon is "
          "closed at four elements (E104).")
-    info("The endgame: solve rho = v for each of the four v in Upsilon on the "
+    info("The remaining step: solve rho = v for each of the four v in Upsilon on the "
          "twenty good disks and the bad one, and cut the solution set down to "
          "C_4(Q) with E054's Mordell-Weil sieve.")
 

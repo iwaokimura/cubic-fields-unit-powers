@@ -1,6 +1,6 @@
-# check-phase1-auxpolys.sage --- E048 Phase 1, gate for padic/auxpolys.py.
+# check-phase1-auxpolys.sage --- E048: gate for padic/auxpolys.py.
 #
-# The plan's Phase 1 gate has two halves:
+# This gate has two halves:
 #   (a) on hyperelliptic input, the genus and the dimension of H^1 agree with
 #       what Sage says independently;
 #   (b) for C_4 the cohomology basis has size 2g = 6.
@@ -75,7 +75,7 @@ def report(label, Qxy, expected_genus):
 
 
 def main():
-    print("=== check-phase1-auxpolys.sage --- Phase 1 gate, Section 2 data ===")
+    print("=== check-phase1-auxpolys.sage --- E048 gate, Section 2 data ===")
     print("")
     allok = True
     for label, Qxy, g in CURVES:

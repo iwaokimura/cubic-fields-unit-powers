@@ -1,10 +1,10 @@
-## check-e029-kummer.sage --- E029 Phase 2: the Kummer cover C~_q -> D~
+## check-e029-kummer.sage --- E029 Step 2: the Kummer cover C~_q -> D~
 ##
 ## E029, Step 2.  With T = {e_1 e_2 e_3 = 1} and [q] : T -> T the
 ## q-power map (etale of degree q^2 in characteristic 0), set
 ##       C~_q := [q]^{-1}(D~) = D~ x_{T,[q]} T,
 ## the (Z/q)^2-Kummer cover of D~ obtained by adjoining e_1^{1/q}, e_2^{1/q}.
-## Phase 1 gives g(D~) = 1, six boundary points over b = infinity, and order
+## Step 1 gives g(D~) = 1, six boundary points over b = infinity, and order
 ## vectors there equal to the permutations of (-2,1,1).  Riemann-Hurwitz then
 ## predicts
 ##       chi(C~_q) = q^2 * chi(D~ \ 6 points) + 6q = -6q^2 + 6q,
@@ -20,7 +20,6 @@
 ##
 ## Run with:  PYTHONUNBUFFERED=1 sage check-e029-kummer.sage
 ## Runtime: about three minutes (Sage 10.7); the good-reduction test dominates.
-## (Measured at 188s in suite-run-2026-08-19.txt.)
 ##
 ## RESULT: (i) g(C~_q) = 3q^2 - 3q + 1 for q = 2,...,9, and the plane model of
 ## C~_q is irreducible over Q, over Q(zeta_3) and over Q(zeta_9);
@@ -28,7 +27,7 @@
 ## the Kummer kernel is trivial, and C~_q is connected for EVERY q >= 1.
 
 import sys, time
-## --- E119 gate harness (added 2026-08-19; see E119) ---
+## --- E119 gate harness ---
 import sys as _sys
 FAIL = []
 def check(c, msg):
@@ -151,7 +150,7 @@ print("  cannot be replaced by representation theory.")
 check(2*1 - 2 == 3*(2*gq - 2), "E029(2d): D~ -> D~/A_3 is unramified (R = 0)")
 
 print()
-print("=== summary of Phase 2 ===")
+print("=== summary of Step 2 ===")
 print("  (2a) [q] : T -> T is etale of degree q^2 in characteristic 0.")
 print("  (2b) inertia at a boundary point P is cyclic of order q / gcd(q, content(v_P)).")
 print("  (2c) v_P is a permutation of (-2,1,1), primitive, so the order is exactly q.")

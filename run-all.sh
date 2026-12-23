@@ -44,7 +44,7 @@ export -f run_one
 SLOW="check-c4-qc.sage check-rho-tailbound.sage check-c4-endgame.sage \
 check-e028-sweep.gp check-qpow.gp check-c4-modp.sage check-c4-autgroup.sage \
 check-e029-kummer.sage check-c4-iterated.sage check-c4-heightsys.sage \
-check-c4-globalheight.sage check-c4-phase5.sage check-two-logs.gp \
+check-c4-globalheight.sage check-c4-phase5.sage check-two-logs.gp check-e167-runge-q5q7.gp \
 check-xs13-frob.sage check-xs13-table.sage check-c4-baddisk.sage \
 check-xs13-classes.sage check-c4-b11.sage check-c4-h2.sage"
 

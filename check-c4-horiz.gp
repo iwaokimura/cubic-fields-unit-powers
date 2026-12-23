@@ -28,7 +28,7 @@
 \\ bookkeeping is needed: Magma's patch coordinates are exactly what the formula
 \\ wants.
 \\
-\\ THE DATA (magma_free, one call).
+\\ THE DATA (the Magma Online Calculator, one call).
 \\
 \\   ell = 2, chart 1 projective:
 \\     b        = (1,3,1)      patch <2,2>  coords [0, 2, 1]        red [0,0,1]  comp A
@@ -91,7 +91,7 @@ info("   h_3(kappa', delta_11) =  +     log_13(3)");
       "BOTH ell-ADIC TERMS OF b ARE NOW NUMBERS.  b = h_p(kappa', delta_11) - (5/2) log_13(2) + log_13(3)");}
 
 print("(5) WHAT IS LEFT OF THE WHOLE COMPUTATION");
-info("h_p(kappa', delta_11) at p = 13: the Coleman integral of a differential of the third kind with residue divisor kappa', along delta_11.  E080 built the third-kind basis; E091 built the iterated-integral machinery; E094 section 5.4 flagged this as the newest component and said to measure it in Tier 1 before committing.");
+info("h_p(kappa', delta_11) at p = 13: the Coleman integral of a differential of the third kind with residue divisor kappa', along delta_11.  E080 built the third-kind basis; E091 built the iterated-integral machinery; check-c4-normalise.sage and check-c4-hp.sage compute it.");
 info("It is now the ONLY unknown in the determination of C_4(Q): with b in hand, B is complete, rho is a known function on all twenty-one disks (E098, E099), Upsilon is closed at four elements (E104), and the endgame is E054's Mordell-Weil sieve.");
 
 print("========================================================================");

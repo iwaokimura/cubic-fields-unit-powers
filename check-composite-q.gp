@@ -32,7 +32,7 @@
 \\
 \\ Usage:  gp -q check-composite-q.gp        (about a second)
 
-\\ --- E119 gate harness (added 2026-08-19; see E119) ---
+\\ --- E119 gate harness ---
 FAIL = 0;
 check(c, msg) = { if(!c, printf("   [FAIL] %s\n", msg); FAIL++); return(c); };
 \\ --- end gate harness ---

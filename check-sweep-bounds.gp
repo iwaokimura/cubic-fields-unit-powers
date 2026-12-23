@@ -49,7 +49,7 @@
  *      (A,B) = (-1,0)), and n(3) = 13.
  *
  * Gates (each prints PASS/FAIL; the run exits 1 if any FAIL):
- *   A. Lemma 8.1                                              [question 1]
+ *   A. Lemma 8.1
  *      A1  with S = e^{1/2} and sigma = (c + i d)/S, c^2 + d^2 = 1, the
  *          elementary symmetric functions of (S^2, sigma, sigmabar) are
  *          B = S^2 + 2c/S,  A = 2Sc + 1/S^2,  and the product is 1
@@ -58,7 +58,7 @@
  *      A3  applied to eta_b: eta_b < 3(b^2+b+1) + 2, checked exactly by the
  *          sign of eq (1) at that integer
  *      A4  and |3(b+1)| <= 2 eta_b^{1/2} + 1, likewise exactly
- *   B. Lemma 8.2                                              [question 2]
+ *   B. Lemma 8.2
  *      B1  z^3 P(1/z) = -(X^3 - AX^2 + BX - 1): it is +-P iff A = B
  *      B2  A = B forces P(1) = A - B = 0, impossible for an irreducible P;
  *          for eta_b, A - B = -3b^2 != 0
@@ -68,12 +68,12 @@
  *      B5  for |b| <= 40 the fundamental unit of K_b is >= rho, with equality
  *          only at b = 3; checked exactly by the sign of its characteristic
  *          polynomial at u (or equality with X^3 - X - 1)
- *   C. Corollary 8.3                                          [question 3]
+ *   C. Corollary 8.3
  *      C1  3 beta^2 + 3 beta + 5 <= 4 beta^2 for beta >= 5
  *      C2  beta = 10^30: the largest n with rho^n <= 4 beta^2 is 496,
  *          certified by u^496 < 4 beta^2 < l^497
  *      C3  beta = 10^12: the same computation gives 201
- *   D. the box (13)                                           [question 4]
+ *   D. the box (13)
  *      D1  the floors are exact integer roots (sqrtnint), and the box is valid:
  *          (s+1)^{2q} >= M and (t+1)^q >= M
  *      D2  the A-range has 4s+7 integers: 5.7e15 for q=2 and 5.0e10 for q=3,
@@ -81,20 +81,20 @@
  *      D3  the whole box has (4s+7)(t+6) points; the table for q <= 16
  *      D4  at beta = 10^12 the q = 2, 3 A-ranges are 5.7e6 and 5.0e4, so both
  *          exponents are swept there
- *   E. the forty-prime sieve                                  [question 5]
+ *   E. the forty-prime sieve
  *      E1  deg_B C_q = q, with a nonzero constant leading coefficient, so no
  *          specialisation A -> A0 collapses the degree
  *      E2  the exact density of admissible A modulo each of the forty primes
  *      E3  their product for q = 4..8, against the heuristic (1-1/e)^40
  *      E4  expected survivors for q = 4 at beta = 10^30
- *   F. the value set of n(b)                                  [question 6]
+ *   F. the value set of n(b)
  *      F1  n(b) for |b| <= 200: the value set is {1,2,4,6,8,13}
  *      F2  the exceptional b with n(b) > 1 in that range
  *      F3  the set of q dividing some n(b) is {1,2,3,4,6,8,13}
  *      F4  at b = 3 the fundamental unit is the plastic number and n(3) = 13,
  *          so Smyth's bound is attained
  *
- * Run:  gp -q check-s6-sweep.gp < /dev/null
+ * Run:  gp -q check-sweep-bounds.gp < /dev/null
  */
 
 default(parisize, 1024*1024*1024);
@@ -264,7 +264,7 @@ checkC() =
        n1 == 496 && rhoU()^496 < M1 && rhoL()^497 > M1,
        "u^496 < 4e60 < l^497, so the floor is 496 for every rho in the bracket");
 
-  /* 2026-10-28: paper2 now states the bound without rounding up to 4 beta^2 */
+  /* paper2 states the bound without rounding up to 4 beta^2 */
   M1 = 3*10^60 + 3*10^30 + 5;
   n1 = smythmax(M1);
   gate("C2b beta = 10^30, unrounded 3 beta^2 + 3 beta + 5: n(b) <= 495",
@@ -450,7 +450,7 @@ checkF() =
        concat(concat("char. poly ", Str(cp)),
               "; disc K_3 = -23, and n(3) = 13, so Smyth's bound is attained"));
 
-  /* 2026-10-28, for the remark after Corollary 8.3 */
+  /* for the remark after Corollary 8.3 */
   cp = charpoly(Mod(X, X^3 - X - 1)^13);
   ok = 1;
   for(n = -3, 2, if(3*(n^2+n+1) + 2 > rhoL()^13, ok = 0));

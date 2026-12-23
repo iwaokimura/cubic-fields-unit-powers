@@ -1,30 +1,25 @@
-\\ check-audit-post-trim.gp --- E024: the two numerical claims that the
-\\ post-trim consistency pass of a draft of paper 1 depends on.
+\\ check-audit-post-trim.gp --- E024: two numerical claims of paper 1.
 \\
-\\ Context.  The long remarks on q >= 5 and the
-\\ subsection on the sporadic b=3 were removed from that draft and
-\\ deferred to a sequel.  Two statements in the trimmed text still rest on
-\\ computation, and both are checked here.
+\\ Two statements of paper 1 rest on computation, and both are checked here.
 \\
 \\ (A) thm:idx is an EQUIVALENCE, not merely an implication.
 \\     For a prime p with p !| b,
 \\         p | [O_{K_b} : Z[theta]]   <=>   b^3 = 4  (mod p^2).
-\\     The statement had been weakened to "implies" while the Introduction
-\\     (Theorem B) still claims "such p are exactly the primes p !| b dividing
-\\     [O_K:Z[theta]], and they are characterized by b^3 = 4 mod p^2", and while
-\\     the proof in fact establishes the equivalence.  This run confirms the
-\\     equivalence numerically before it is restored in the text.
+\\     The Introduction (Theorem B) states "such p are exactly the primes
+\\     p !| b dividing [O_K:Z[theta]], and they are characterized by
+\\     b^3 = 4 mod p^2", and the proof establishes the equivalence.  This run
+\\     confirms the equivalence numerically.
 \\     Method: a = |sqrt(disc(f_b)/D_K)| from nfinit, compared prime by prime
 \\     with the congruence.  Note both sides fail for p = 2,3 when p !| b, which
 \\     is the p in {2,3} half of the proof.
 \\
-\\ (B) The exponents behind Remark 5.7 of that draft (Remark 5.8 of paper 1).
+\\ (B) The exponents behind Remark 5.8 of paper 1.
 \\     Under (star), "not fundamental <=> square" (thm:starq), so for |b| <= 3000
 \\     the b with eta_b not fundamental are exactly the square-exceptions of
 \\     thm:closed lying in that range, together with the four b where (star)
 \\     fails (b = -75,-3,3,9; the first three are square-exceptions anyway).
 \\     Writing eta_b = eta_0^n with eta_0 the fundamental unit, the prime
-\\     divisors of n are exactly the exponents q that occur.  Remark 5.7 claims
+\\     divisors of n are exactly the exponents q that occur.  Remark 5.8 states
 \\     q = 2 (infinitely often), q = 3 only at b = 9, q = 13 at b = 3, and no
 \\     q >= 17 for |b| <= 3000; this run produces the table of n.
 \\
@@ -34,7 +29,7 @@
 
 default(realprecision, 60);
 
-\\ --- E119 gate harness (added 2026-08-19; see E119) ---
+\\ --- E119 gate harness ---
 FAIL = 0;
 check(c, msg) = { if(!c, printf("   [FAIL] %s\n", msg); FAIL++); return(c); };
 \\ --- end gate harness ---
@@ -63,7 +58,7 @@ check(fail == 0, "E024(f): p | [O_K:Z[theta]] <=> b^3 = 4 mod p^2, 35238 pairs (
 print("  |b| <= ", BB, ",  p < ", PB, ":  pairs tested = ", tested,
       ",  mismatches = ", fail);
 print(if(fail == 0, "  => equivalence confirmed on this range.",
-                    "  => EQUIVALENCE FAILS; do not restore the iff."));
+                    "  => EQUIVALENCE FAILS."));
 }
 
 \\ ---------------------------------------------------------------- (B)
@@ -91,7 +86,7 @@ check(occ == [2,3,13],
       "E024(g): the exponents q for |b|<=3000 are exactly 2,3,13 -- ASSUMES GRH (bnfinit, no bnfcertify)");
 print("  exponents q occurring for |b| <= 3000 : ", occ);
 print("  max q = ", vecmax(occ),
-      "   (Remark 5.7 claims q = 2, 3, 13 only, hence none >= 17)");
+      "   (Remark 5.8 states q = 2, 3, 13 only, hence none >= 17)");
 }
 
 printf("\nE024 GATE: %s   (%d failures)\n", if(FAIL, "*** RED ***", "GREEN"), FAIL);

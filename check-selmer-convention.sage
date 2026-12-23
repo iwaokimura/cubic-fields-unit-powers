@@ -8,9 +8,7 @@
 # i.e. S is the full 2-Selmer group.  That convention was calibrated in
 # E044(f) on five genus-2 curves over Q ONLY, and then used over K.  Nothing
 # has checked that the routine returns the same thing over a number field.
-# E041 -> E042 shows what this project pays for an unchecked convention: the
-# same misreading was recorded as a theorem twice.  If the 5 of E044(d) is
-# read wrongly, E044(g), E046(c), E047(f) and all of E049 move.
+# If the 5 of E044(d) is read wrongly, E044(g), E046(c), E047(f) and all of E049 move.
 #
 # THE DIFFICULTY, AND THE WAY ROUND IT.  To calibrate one needs genus-2
 # Jacobians over K whose rank is known INDEPENDENTLY of Magma -- and E044(c)

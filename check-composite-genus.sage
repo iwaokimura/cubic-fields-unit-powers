@@ -27,7 +27,7 @@
 ## Run with:  sage check-composite-genus.sage        (about 7 seconds)
 
 import sys
-## --- E119 gate harness (added 2026-08-19; see E119) ---
+## --- E119 gate harness ---
 import sys as _sys
 FAIL = []
 def check(c, msg):

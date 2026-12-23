@@ -213,7 +213,7 @@ USABLE = [n for n in NM if REP_T.usable(n)]
 
 
 # ===========================================================================
-# (A)  Stage 0: which representatives give the same local height, and why.
+# (A)  Which representatives give the same local height, and why.
 # ===========================================================================
 
 def connecting(zn, rep1, rep2):
@@ -233,8 +233,8 @@ def connecting(zn, rep1, rep2):
 
 
 def group_A():
-    print("(A) STAGE 0: THE LOCAL HEIGHT AND THE CHOICE OF REPRESENTATIVE")
-    info("PLAN section 1-1.  If Z'_1 - Z'_2 = div(F) then D'_1 - D'_2 = div(g) "
+    print("(A) THE LOCAL HEIGHT AND THE CHOICE OF REPRESENTATIVE")
+    info("If Z'_1 - Z'_2 = div(F) then D'_1 - D'_2 = div(g) "
          "with g(x) = F(x,x)/(F(b,x)F(x,z)), because i_Delta^*, i_1^*, i_2^* of "
          "a principal divisor are the divisors of the three restrictions of F. "
          "IF F is finite and nonzero at (b,b) and (z,z) this gives "
@@ -319,11 +319,11 @@ def group_A_relations():
 
 
 # ===========================================================================
-# (B)  Stage 1: div(t_1 - t_2), and C_2.
+# (B)  div(t_1 - t_2), and C_2.
 # ===========================================================================
 
 def group_B():
-    print("(B) STAGE 1: div(t_1 - t_2) = Delta + Gamma_sigma + C_2 - (trivial)")
+    print("(B) div(t_1 - t_2) = Delta + Gamma_sigma + C_2 - (trivial)")
     RW2 = PolynomialRing(KX, 'V')
     V = RW2.gen()
     q = V ** 4 - 6 * (tf - 1) ** 2 * V ** 2 + 27 * tf ** 4 - 108 * tf
@@ -411,11 +411,11 @@ def group_D():
 
 
 # ===========================================================================
-# (E)  Stage 2: D'(b,z) at the nine points.
+# (E)  D'(b,z) at the nine points.
 # ===========================================================================
 
 def group_E():
-    print("(E) STAGE 2: D'(b,z) AT THE NINE POINTS, AND WHICH ARE USABLE")
+    print("(E) D'(b,z) AT THE NINE POINTS, AND WHICH ARE USABLE")
     for zn in NM:
         check(REP_T.D(zn).degree() == 0, "   z=%-15s deg D'(b,z) = 0" % zn)
     for zn in NM:
@@ -431,8 +431,7 @@ def group_E():
                                     if n not in ("(0,0)", SIGMA[BNAME])]),
           "*** EXACTLY SEVEN OF THE NINE POINTS ARE USABLE.  The two that are "
           "not are z = (0,0) (sigma-fixed, so (z,z) is on Gamma_sigma) and "
-          "z = sigma b = (1,-3) (where |D'| contains z and b).  That is "
-          "PLAN section 1-5's prediction, point for point ***")
+          "z = sigma b = (1,-3) (where |D'| contains z and b) ***")
     info("the residual quadratic point i_2^*C_2 = {t=t_z, w^2 = 6(t_z-1)^2-w_z^2}:")
     want = {"(1,3)": (QQ(-9), -1), "(-1,3)": (QQ(15), 15), "(-2,6)": (QQ(18), 2),
             "(-1/11,15/11)": (QQ(639) / 121, 71), "(0,0)": (QQ(6), 6)}
@@ -451,7 +450,7 @@ def group_E():
         disc.append(sq)
     check(sorted(disc) == sorted([-1, 15, 2, 71, 6]),
           "*** the quadratic fields are Q(i), Q(sqrt15), Q(sqrt2), Q(sqrt71), "
-          "Q(sqrt6) -- PLAN section 1-5's table.  Q(i), Q(sqrt2), Q(sqrt6) "
+          "Q(sqrt6).  Q(i), Q(sqrt2), Q(sqrt6) "
           "ramify at 2 and Q(sqrt15), Q(sqrt6) at 3, which is what method (2) "
           "below exists to avoid ***")
     check(R_DIV.degree() == 4
@@ -594,14 +593,14 @@ def plane_contact(n1, n2, ell):
 
 
 # ===========================================================================
-# (F)  Stage 3a: the good primes, where the answer is known to be 0.
+# (F)  The good primes, where the answer is known to be 0.
 # ===========================================================================
 
 GOOD = [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43]
 
 
 def group_F(Lat):
-    print("(F) STAGE 3a: THE GOOD PRIMES -- h_ell(z-b,D'(b,z)) MUST BE EXACTLY 0")
+    print("(F) THE GOOD PRIMES -- h_ell(z-b,D'(b,z)) MUST BE EXACTLY 0")
     info("Balakrishnan--Dogra QC1 Theorem 1.2(i): h_v vanishes identically at a "
          "prime of potential good reduction.  E132 group (F) could test this "
          "only MODULO Z, because Z_c meets Delta; with D'(b,z) the symbol is "
@@ -665,7 +664,7 @@ def group_F(Lat):
 
 
 # ===========================================================================
-# (G)  Stage 3b: ell = 3, then ell = 2.
+# (G)  ell = 3, then ell = 2.
 # ===========================================================================
 
 def build_round1(ell, hpoly=None):
@@ -760,7 +759,7 @@ MEASURED = {3: {"(1,3)": QQ(0), "(1,-3)": QQ(0),
 
 
 def group_G(MODELS, Lat):
-    print("(G) STAGE 3b: ell = 3, THEN ell = 2 -- THE EXACT VALUES")
+    print("(G) ell = 3, THEN ell = 2 -- THE EXACT VALUES")
     info("h_ell(z-b,D')/log ell = v_ell(g(z)/g(b)) + (bar z - bar b . bar E_0) "
          "+ Lambda(z-b,E_0), the last two terms on E125/E128--E130's regular "
          "model, where EVERY horizontal divisor is a rational section.")
@@ -815,7 +814,7 @@ def group_G(MODELS, Lat):
                   % (ell, zn, REP_P.name, ell, vg + inter + LL))
             ok2 += 1
     check(ok2 >= 8,
-          "*** stage 0 confirmed numerically at the BAD primes: two admissible "
+          "*** group (A) confirmed numerically at the BAD primes: two admissible "
           "cycle representatives, two different connecting functions, the same "
           "exact answer (%d comparisons) ***" % ok2)
     return derived
@@ -871,7 +870,7 @@ def group_H(MODELS, derived, Lat):
          "(1/2)[mu_z+mu_{sz}-mu_b-mu_{sb}] - nu = -1, so the guess would force "
          "(1/2) sum mu = -5.  Separating mu from nu needs the global tangent "
          "vectors themselves.  THE [P] STAYS [P].")
-    check(True, "recorded rather than hidden (Commandment I)")
+    check(True, "recorded as an open point")
 
 
 # ===========================================================================
@@ -885,7 +884,7 @@ def group_J(derived):
     The scale between q_ell and h_ell is E127(d)'s s = -lambda_Z/2 = 8424,
     determined there by matching BOTH the induced endomorphism and the constant
     class -- one more equation than a sign convention has freedom -- and the
-    sign is E127's Analysis caution, q_ell = h_ell/(-log_13(ell))/s.  THAT
+    sign is that of E127, q_ell = h_ell/(-log_13(ell))/s.  THAT
     CONVENTION IS FIXED AT ell = 3 AND CARRIES NO FREE PARAMETER PER PRIME, so
     applying it unchanged at ell = 2 is a prediction, not a fit."""
     print("(J) FROM q_ell TO E093's CONSTANTS: c_3 AND c_2")
@@ -908,8 +907,8 @@ def group_J(derived):
           "*** c_2 = h_2 = +2106 log_13(2) = +(m_2/8) log_13(2): E093's OTHER "
           "reconstructed constant, DERIVED by the same computation and the same "
           "scale.  The sign comes out right at ell = 2 although the convention "
-          "was fixed at ell = 3 -- so this is a confirmation, not a fit "
-          "(Commandment II).  [E] -> [T(CAS)] ***")
+          "was fixed at ell = 3 -- so this is a confirmation, not a fit.  "
+          "[E] -> [T(CAS)] ***")
     check(coef[3] < 0 and coef[2] > 0,
           "and the opposite signs E093 remarked on ('the same modulus up to a "
           "power of 2, and opposite signs') are reproduced")

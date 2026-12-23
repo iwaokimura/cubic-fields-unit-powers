@@ -1,8 +1,8 @@
-# check-phase3-general.sage --- E062 (E048 Phase 3) GATE, part 4.
+# check-phase3-general.sage --- E062: Coleman integrals into bad disks, part 4.
 #
 # Balakrishnan-Tuitman Algorithm 3.12: Coleman integrals with an endpoint in a
 # BAD residue disk, via replacement points over Q_p(p^{1/e}), e > p e_P.  This
-# is the last piece Phase 3 was missing, and the only one C_4's rational point
+# completes the Coleman integration, and is the only part C_4's rational point
 # (0,0) needs.
 #
 #   (1) THE CHECK THAT CANNOT FAIL THE SAME WAY -- the one that matters.
@@ -243,7 +243,7 @@ def main():
         ("y^2 = x^5-1", y**2 - (x**5 - 1), 11, 8, 1, 0, X**5 - 1, ()),
         ("y^2 = x^7-1", y**2 - (x**7 - 1), 11, 6, 1, 0, X**7 - 1, ()),
         # C_4 at its rational point (0,0), against the rational points t = 1
-        # and t = -2 -- the points Phase 5's gate is about
+        # and t = -2 -- the points check-c4-phase5.sage is about
         # N = 8, not 6: at N = 6 Proposition 4.6's bound for C_4 comes out
         # NEGATIVE (-1/5 at p = 7, -6/23 at p = 11) -- the theory certifies
         # nothing there, and a gate whose threshold is vacuous tests nothing.

@@ -1,5 +1,5 @@
 r"""
-check-c4-hp.sage --- E111 (Tier 3): the Coleman integral that finishes b.
+check-c4-hp.sage --- E111: the Coleman integral that finishes b.
 
 E108 left  b = h_p(kappa', delta_11) - (5/2) log_13(2) + log_13(3)  with the
 two ell-adic terms computed.  E109 built omega_0 with residue divisor kappa'
@@ -27,8 +27,8 @@ whole reason b had to be computed.  What is available here:
   - E110's normalisation is recomputed here from the same 7 x 7 matrix and its
     Abel-Jacobi check re-run, so the c_i are not imported by hand.
 The one check this does NOT do is the symmetry h_p(D_1,D_2) = h_p(D_2,D_1),
-which would need omega_{delta_11} and a second enlargement; it is named in the
-Next Steps.
+which would need omega_{delta_11} and a second enlargement; that check is
+check-c4-symmetry.sage.
 """
 
 import sys, os, time
@@ -310,9 +310,8 @@ def main():
          "h_p(kappa', delta_11) = h_p(delta_11, kappa'), which needs "
          "omega_{delta_11} -- poles at the two points over x = -1/11 -- and a "
          "second enlargement r |-> (11x+1) r.  It is the only external test of "
-         "b there is, (B5) having removed the rational points as witnesses.")
-    info("Then: rho - v over Upsilon on the 20 good disks and the bad one "
-         "(E098, E099), and E054's Mordell-Weil sieve.")
+         "b there is, (B5) having removed the rational points as witnesses; "
+         "check-c4-symmetry.sage does it.")
 
     print("=" * 72)
     print("E111 GATE: %s   (%d failures, %.0f s)"

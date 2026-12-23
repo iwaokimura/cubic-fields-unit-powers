@@ -3,13 +3,11 @@
 \\
 \\ Run: gp -q check-c4-HtoE.gp < /dev/null
 \\
-\\ WHY.  The second adversarial review (2026-10-31) found that paper2 named an
-\\ isomorphism H -> E without writing it, so m(z) and (eq:sieveout) could not be
-\\ reproduced from the paper.  The text said "H carries the rational point
-\\ (t,y) = (0,3)", which reads as if (0,3) were the origin.  The map the sieve
-\\ actually uses -- check-c4-sieve.gp: toW followed by ellminimalmodel -- sends
-\\ (0,-3), the image of the rational point (0,0) of C_4, to the origin.  This
-\\ gate fixes the closed form printed in paper2 and checks:
+\\ WHY.  Paper 2 prints the isomorphism H -> E in closed form, eq. (16), so
+\\ that m(z) and (eq:sieveout) can be reproduced from the paper.  The map the
+\\ sieve uses -- check-c4-sieve.gp: toW followed by ellminimalmodel -- sends
+\\ (0,-3), the image of the rational point (0,0) of C_4, to the origin, and
+\\ not (0,3).  This gate checks the closed form printed in paper2:
 \\
 \\   (1) it maps H into E exactly (identity modulo y^2 - f_H);
 \\   (2) it IS the sieve's map (difference zero modulo y^2 - f_H);

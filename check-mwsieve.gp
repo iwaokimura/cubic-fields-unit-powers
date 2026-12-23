@@ -1,12 +1,12 @@
-\\ check-mwsieve.gp --- E054: the Mordell-Weil sieve on n (E040 Next Step (i)).
+\\ check-mwsieve.gp --- E054: the Mordell-Weil sieve on n.
 \\
 \\ *** SUPERSEDED -- THIS IS THE FAILED ROUTE, KEPT AS THE RECORD (E054(c)). ***
 \\ The schedule below (greedy: the cheapest set of primes reaching a large
 \\ modulus) DIVERGES -- the surviving set grows, and the run dies at 8 GB.  Its
 \\ prediction came from assuming the local conditions are independent, which
 \\ they are not.  The script that produces the result is
-\\ check-mwsieve-schedule.gp; run that one.  Do not delete this file: E054's
-\\ Results (c) quotes its numbers.
+\\ check-mwsieve-schedule.gp; run that one.  This file is kept because
+\\ E054(c) quotes its numbers.
 \\
 \\ THE QUESTION (E040).  C_4 -> E : y^2 = x^3 - 36x is the degree-2 quotient by
 \\ Aut(C_4) = Z/2 (E037).  Writing u = w^2 and completing the square turns C_4

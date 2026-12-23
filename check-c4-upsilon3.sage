@@ -2,6 +2,9 @@
 # derivation --- what E126 asked for, what it cannot have, and what does
 # determine the value.
 #
+# NB: theorem, equation and example numbers of [BDMTV2023] in this file are those
+# of arXiv:2101.01862v4.
+#
 # E126 proposed to write the constant class c = [I A_Z(b)] as
 #       c = lambda_Z kappa' + nu phi^*(P_0 - O),      nu in Q,
 # so that pi_1(x) and pi_2(x) are explicit rational divisors up to the single
@@ -218,7 +221,7 @@ def padic_groups():
           "against certified p^%d): c is not -E(kappa), so nu != 0 and the "
           "elliptic term of E126 1 is real" % (vz(cvec[0]), cert))
 
-    print("(B) STAGE 7: nu, THE ELLIPTIC COEFFICIENT OF c")
+    print("(B) nu, THE ELLIPTIC COEFFICIENT OF c")
     Kh = Qp(P_GATE, 30)
     gen = Eq.gens()[0]
     Fp = Eq.change_ring(GF(P_GATE))
@@ -305,7 +308,7 @@ def group_C():
     check(True,
           "(C1) recorded as a quotation from the published version, the "
           "typography of which was checked against the "
-          "published PDF (the rule adopted after E077)")
+          "published PDF")
 
     # (C2) An explicit witness on C_4 itself.
     L = PolynomialRing(QQ, 't')
@@ -431,8 +434,8 @@ def group_D():
     # measured h_3 is -4212 log_13 3, i.e. q_3 = h_3 / (-log_13 3) = 4212.
     amea = solve(-LAMBDA_Z*jRa == Q3_MEAS, a, solution_dict=True)
     check(len(amea) == 1 and amea[0][a] == -2,
-          "the measurement q_3 = %d (E088 via theta(-1,3), E093 via the "
-          "Phase 5 accounting) forces a = %s.  E084 took a = -1.  So the "
+          "the measurement q_3 = %d (E088 via theta(-1,3), E093) "
+          "forces a = %s.  E084 took a = -1.  So the "
           "unexplained factor 2 of E088 and E093 is located: it is the "
           "normalisation of mu_F, and NOTHING ELSE in the chain"
           % (Q3_MEAS, amea[0][a]))
@@ -648,8 +651,8 @@ def group_H():
             rows.append((P, D, lam, cpt))
             want = P not in NZ[ell]          # want True iff h_ell vanishes
             # bool() is essential: lam is symbolic, and "lam == 0" is a
-            # symbolic equation, not a boolean (first run of this gate
-            # reported a spurious FAIL for exactly that reason).
+            # symbolic equation, not a boolean (without bool() the check
+            # reports a spurious failure).
             if bool(lam == 0) != want:
                 ok_lam = False
             if cpt != want:

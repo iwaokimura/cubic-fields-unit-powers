@@ -30,7 +30,7 @@
 ## The 15 equations are built by direct monomial expansion rather than through
 ## Sage's polynomial tower; both routes were run and agree.
 import sys, time
-## --- E119 gate harness (added 2026-08-19; see E119) ---
+## --- E119 gate harness ---
 import sys as _sys
 FAIL = []
 def check(c, msg):

@@ -1,13 +1,12 @@
-# check-qc-phase0.sage --- E048 Phase 0, Gate 2 of E048.
+# check-qc-phase0.sage --- E048: Coleman integration on the Prym curve over Q_p.
 #
-# THE QUESTION.  E048 asks, before committing to a port of Tuitman's
-# algorithm, whether the SHORT route (Route A) is open: transport the quadratic
-# Chabauty computation from the plane quartic C_4 to the pieces of the
+# THE QUESTION.  E048 asks whether the quadratic Chabauty computation can be
+# transported from the plane quartic C_4 to the pieces of the
 # decomposition Jac(C_4) ~ E x P.  Over K = Q(4^(1/3)) the Prym P is the
 # Jacobian of the genus-2 curve X of E039(e) (Ritzenthaler-Romagny Thm 1.1),
 # and SageMath's Coleman integration covers hyperelliptic curves.  So:
 #
-#   GATE 2.  If 4 is a cube mod p then K embeds in Q_p and X is a genus-2 curve
+#   THE TEST.  If 4 is a cube mod p then K embeds in Q_p and X is a genus-2 curve
 #   over Q_p.  E044(e) records that the defining sextic factors over K into
 #   three irreducible quadratics, so X has NO K-rational Weierstrass point and
 #   hence no odd degree model over K.  Over Q_p one of the three quadratics may
@@ -336,9 +335,9 @@ say()
 say("=== VERDICT ===")
 say("  failures: %d" % fails)
 if fails == 0:
-    say("  GATE 2 = GREEN: over Q_p the sextic of E039(e) does acquire a")
+    say("  VERDICT: GREEN: over Q_p the sextic of E039(e) does acquire a")
     say("  rational Weierstrass point, and Sage's hyperelliptic Coleman")
     say("  integration runs on the resulting odd degree model and passes the")
     say("  I(P,P)=0 and path-additivity calibrations.")
 else:
-    say("  GATE 2 = RED at some step; see the *** FAIL *** lines above.")
+    say("  VERDICT: RED at some step; see the *** FAIL *** lines above.")

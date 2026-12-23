@@ -1,7 +1,7 @@
-# check-phase3-basis.sage --- E062 (E048 Phase 3) GATE, part 5.
+# check-phase3-basis.sage --- E062: the holomorphic part of the basis, part 5.
 #
 # Balakrishnan-Tuitman Definition 2.16(1): the first g elements of the basis of
-# H^1_rig(X) must be a basis of H^0(X, Omega^1).  Phase 4 (quadratic Chabauty)
+# H^1_rig(X) must be a basis of H^0(X, Omega^1).  Quadratic Chabauty
 # needs this -- the Hodge filtration is exactly that subspace -- and E060
 # recorded it as an open assumption: our basis is a basis of the saturated
 # lattice, which says nothing about regularity.

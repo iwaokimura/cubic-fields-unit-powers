@@ -1,6 +1,9 @@
 # check-c4-jgamma.sage --- E084: j_Gamma at ell = 3 for C_4, and the values of
 # h_3 on the known rational points.
 #
+# NB: theorem, equation and example numbers of [BDMTV2023] in this file are those
+# of arXiv:2101.01862v4.
+#
 # E083 determined the reduction of C_4 at ell = 3.  The dual graph Gamma of the
 # stable model has three vertices and three edges:
 #
@@ -210,7 +213,7 @@ def main():
           "six of the nine reduce to Ebar' (t = 1, -2, -1/11) and three to R "
           "(t = -1 and (0,0))")
     check(where[(QQ(1), QQ(3))] == "Ebar'",
-          "the Phase-4 base point b = (1,3) reduces to Ebar', so the "
+          "the base point b = (1,3) reduces to Ebar', so the "
           "normalisation j_Gamma(red(b)) = 0 is the one used above")
 
     print("(7) h_3 ON THE KNOWN RATIONAL POINTS")

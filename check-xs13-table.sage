@@ -1,4 +1,4 @@
-# check-xs13-table.sage --- E065 (E048 Phase 4) GATE, part 12.
+# check-xs13-table.sage --- E065: [BDM+19] on X_s(13).
 #
 # E077.  The TABLE of [BDM+19] §6.1: the zeroes of det(T_1) and det(T_2) on
 # ]U_1[ to O(17^5).  It is the last published number the port has not met, and
@@ -19,9 +19,9 @@
 #     has it, using a point outside this chart) or from P_1, P_3, P_5 (which is
 #     what ]U_1[ gives us).  E076 measured the rank to be exactly 3.
 #   * The splitting is NOT determined by §6.1.1: the K-equivariant splittings
-#     form a 3-parameter family and theta depends on the choice.  E076
-#     concluded from this that the table is not reproducible without knowing
-#     which one was used.  THAT WAS WRONG, and the correction is a theorem:
+#     form a 3-parameter family and theta depends on the choice.  That
+#     might suggest that the table is not reproducible without knowing
+#     which one was used.  It is reproducible, by a theorem:
 #
 #       [T] det T_i does not depend on the K-equivariant splitting at all.
 #       Two K-equivariant splittings differ by s_2 -> s_2 + delta with delta

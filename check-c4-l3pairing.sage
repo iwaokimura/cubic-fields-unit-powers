@@ -6,8 +6,7 @@
 # WHAT MAGMA WOULD AND WOULD NOT DO.  E103 found RegularModel(C_4, 3) refused:
 # "Extending the base field to Number Field with defining polynomial x^2+2x+2"
 # then "Fibre blowups over number fields not yet implemented".  Four cheap
-# attempts were made (magma_free, ~1 s each, the user's permission, precedent
-# E043):
+# attempts were made (the Magma Online Calculator, ~1 s each):
 #
 #   chart 1, X -> X+Z          FAILS, same message
 #   chart 1, Y -> Y+X          FAILS, same message

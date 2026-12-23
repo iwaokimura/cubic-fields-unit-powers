@@ -1,20 +1,18 @@
-\\ check-selmer-reproduce.gp --- E116: the last [GAP] closed.
+\\ check-selmer-reproduce.gp --- E116: reproducing dim Sel^2 = 5.
 \\
 \\ Run: gp -q check-selmer-reproduce.gp < /dev/null
 \\
-\\ THE GAP, AS E050(f) LEFT IT.  dim_F2 Sel^2(Jac X / K) = 5 -- the number that
+\\ THE QUESTION.  dim_F2 Sel^2(Jac X / K) = 5 -- the number that
 \\ E044(g) turns into rank_K Jac X <= 3, E051(f) into rank P(Q) = 2, E051(g)
 \\ into rank Jac(C_4)(Q) = 3 = g, and E113 into a quadratic Chabauty
 \\ computation -- came from a SINGLE remote evaluation of Magma's
 \\ TwoSelmerGroup on the free calculator (2026-08-13, 9.2 s).  E050 closed the
 \\ question of which convention it is read with, by calibrating over K itself
-\\ on five split-Jacobian curves, 5/5.  What E050(f) explicitly did NOT retire:
-\\
-\\     "the number itself comes from a single remote evaluation that cannot be
-\\      reproduced on this machine: if that one run were wrong for a reason
-\\      unrelated to convention -- a mistyped input, a different curve --
-\\      calibration on five other curves would not catch it.  What would catch
-\\      it is re-running the X computation itself."
+\\ on five split-Jacobian curves, 5/5.  What that does NOT exclude: the
+\\ number itself comes from a single remote evaluation, and if that run were
+\\ wrong for a reason unrelated to convention -- a mistyped input, a different
+\\ curve -- calibration on five other curves would not catch it.  Re-running
+\\ the X computation itself would.
 \\
 \\ This script does that, and hardens it in three ways that the original block
 \\ had no room for.
@@ -160,8 +158,8 @@ print("");
 }
 
 \\ ------------------------------------------------------------ section 4
-\\ Output of the block above on the free Magma calculator, run 2026-08-18 with
-\\ the user's authorisation.  These are the ONLY numbers in this script that
+\\ Output of the block above on the free Magma calculator, run 2026-08-18.
+\\ These are the ONLY numbers in this script that
 \\ were not computed on this machine.  Per model:
 \\   [ dim Sel2, genus, factor degrees, J[2] invariants, #J(F_p) for PRIMES,
 \\     coefficients of f from the constant term up, each as [c0,c1,c2] ]

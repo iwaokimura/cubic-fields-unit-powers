@@ -1,4 +1,4 @@
-# check-xs13-frob.sage --- E065 (E048 Phase 4) GATE, part 11.
+# check-xs13-frob.sage --- E065: [BDM+19] on X_s(13).
 #
 # E076.  §5 of [BDM+19] on X = X_s(13) at p = 17: the FROBENIUS half.  E075
 # reproduced §6.1's published Hodge data exactly over Q; everything p-adic in

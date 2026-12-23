@@ -1,4 +1,4 @@
-# check-c4-phase5.sage --- E093: the Phase 5 accounting, redone with h_2 and
+# check-c4-phase5.sage --- E093: the height-system accounting, redone with h_2 and
 # h_3 in place.
 #
 # Run: sage check-c4-phase5.sage        (E093_N, E093_E override N and e)
@@ -34,7 +34,7 @@
 # so H_1 comes out in closed form from three measured numbers and m_2, with no
 # assumption about h_2 beyond E092's cluster rule (which is what lets eq2 and
 # eq4 share one c_2 rather than carry two unknowns).  Equation 3 is then one
-# equation in the two unknowns B_11 and H_2, and that is where Phase 5 stands.
+# equation in the two unknowns B_11 and H_2, and that is where the system stands.
 #
 # THE SHIFT.  Against E090's reading, H_1 moves by exactly 4 c_2/(3 m_2), and
 # every Prym height downstream inherits it.
@@ -113,7 +113,7 @@ def info(msg):
 
 
 def main():
-    print("=== check-c4-phase5.sage --- E093: the Phase 5 accounting, redone "
+    print("=== check-c4-phase5.sage --- E093: the height-system accounting, redone "
           "===")
     t00 = time.time()
     C = TuitmanCurve(Q1, name="C_4")
@@ -240,7 +240,7 @@ def main():
           "c_2 = -(3/4) D identically, to p^%s"
           % vz(c2 + Kx(3) * D / Kx(4), EE))
 
-    # THE IDENTIFICATION, VERIFIED RATHER THAN RECONSTRUCTED (2026-09-01).
+    # THE IDENTIFICATION, VERIFIED RATHER THAN RECONSTRUCTED.
     # Reconstruction needs a height
     # bound, and at the certificate that bound is 13^(5/2) = 609 -- below the
     # 2106 being looked for.  So the [certified] line above returns nothing and
@@ -358,7 +358,7 @@ def main():
     info("so  B_11 u_0 v_0 + (m_2/4) H_2 = %s" % rhs)
     check(vz(u1 * v1) < cert,
           "the elliptic coefficient is a unit-ish %s, so B_11 does not drop "
-          "out: one equation, two unknowns, and Phase 5 stops here unless "
+          "out: one equation, two unknowns, and the system stops here unless "
           "B_11 comes from outside (Sage's p-adic height on y^2 = x^3-36x)"
           % vz(u1 * v1))
     info("(B5) is untouched by any of this: it is a statement about the "

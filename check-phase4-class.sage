@@ -1,4 +1,8 @@
-# check-phase4-class.sage --- E065 (E048 Phase 4) GATE, part 6.
+# check-phase4-class.sage --- E065: the correspondence as a class, part 6.
+#
+# NB: the numbers of [BDM+19] in this file, and every formula called "printed",
+# are those of arXiv:1711.05846v1; where this file finds such a formula wrong,
+# the published version (Ann. of Math. 189 (2019)) corrects it.
 #
 # E071.  [BDM+19] use one symbol Z for two different matrices.  §4.1 defines it
 # as a CLASS, Z = sum Z_ij omega_i (x) omega_j in H^1_dR (x) H^1_dR, subject to
@@ -55,15 +59,15 @@
 #       the hyperelliptic involution, Z_e = 0 and so is the class, so every
 #       Z-dependent check in E067--E071 is vacuous on it.  Printed, not scored.
 #
-# AFTER the derivation above and this gate were written, and only then (the
-# order the project agreed on), the upstream Magma was read.  QCMod's
+# AFTER the derivation above and this gate were written, and only then,
+# the upstream Magma was read.  QCMod's
 # hecke_correspondence.m builds Z as (2g*A - Tr(A)*I) * C^-1 with C the cup
 # product matrix -- an endomorphism times the INVERSE CUP PRODUCT, which is the
 # correction of check (2) -- and hodge.m integrates dg_x = omega^T Z Omega + eta
 # with no (Z - Z^T) term, which is the correction of check (7) with the opposite
 # sign of Z.  Their solve also has only g unknowns for beta, confirming E070.
 # One thing in hodge.m is in neither the paper nor here: g_x is corrected by
-# Omega^T Z s_2 Omega before step (iii).  That is left OPEN for E072.
+# Omega^T Z s_2 Omega before step (iii).  That is taken up in check-phase4-height.sage (E074).
 #
 # Run: sage check-phase4-class.sage      (E071_ONLY=<substring> for one curve)
 

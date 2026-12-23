@@ -1,4 +1,4 @@
-\\ check-star.gp --- E019/P2,P3: the explicit condition (star) that rules out q>=5
+\\ check-star.gp --- E019: the explicit condition (star) that rules out q>=5
 \\
 \\ (star)   |D_K| >= 4*(3(b^2+b+1)+1)^(3/5) + 24 .
 \\
@@ -9,7 +9,7 @@
 \\ this makes "eta_b not fundamental <=> eta_b is a square" a theorem for every b
 \\ satisfying (star).
 \\
-\\ P3: in the same situation the b-coprime squarefree kernel t of b^3-4 divides
+\\ Moreover, in the same situation the b-coprime squarefree kernel t of b^3-4 divides
 \\ |D_K|, so t < 4(P+1)^(3/5)+24; since v_2(b^3-4) <= 2 and v_3(b^3-4) <= 1
 \\ (cubes are 0,1,8 mod 9), b^3-4 = 2^a*3^e*t*y^2 with 2^a*3^e <= 12, so
 \\     y^2 >= |b^3-4| / (12*(4*(P+1)^(3/5)+24)),
@@ -17,7 +17,7 @@
 
 default(realprecision, 60);
 
-\\ --- E119 gate harness (added 2026-08-19; see E119) ---
+\\ --- E119 gate harness ---
 FAIL = 0;
 check(c, msg) = { if(!c, printf("   [FAIL] %s\n", msg); FAIL++); return(c); };
 \\ --- end gate harness ---
@@ -70,7 +70,7 @@ print("  b^3-4 = ", b^3-4, " (prime);  fundamental unit eta_0 = ",
 }
 
 print();
-print("### (5) P3: q>=5 forces a large square divisor of b^3-4 ###");
+print("### (5) q>=5 forces a large square divisor of b^3-4 ###");
 print("      v_2(b^3-4) <= 2 and v_3(b^3-4) <= 1 (cubes mod 9 are 0,1,8):");
 {
 my(bad = 0);
@@ -128,7 +128,7 @@ print("  degenerate values are exactly b_-(0)=1, b_+(1)=b_-(1)=0, b_-(-1)=0.");
 }
 
 print();
-print("### (7) P4: thm:mainneg extended to b <= -1 (the case b=-1) ###");
+print("### (7) thm:mainneg extended to b <= -1 (the case b=-1) ###");
 default(realprecision, 40);
 {
 my(b = -1, f = x^3-3*b*x-b^3, K = nfinit(f), th, eta, P);

@@ -1,5 +1,5 @@
 \\ check-c4-2desc.gp --- E042: rank E(K) = 2 for E : y^2 = x^3 - 36x over
-\\ K = Q(2^(1/3)), UNCONDITIONALLY.  This closes E041 Next Step (i) and makes
+\\ K = Q(2^(1/3)), UNCONDITIONALLY.  This makes
 \\ elliptic curve Chabauty at q = 4 available with no appeal to BSD.
 \\
 \\ WHAT E041 CONCLUDED, AND WHY IT WAS WRONG.  E041(c) recorded

@@ -1,11 +1,10 @@
 # check-c4-disks.sage --- E080: the bad residue disks of C_4 at p = 13.
 #
-# Phase 4 reproduced [BDM+19] on X_s(13) without ever meeting a bad residue
+# The reproduction of [BDM+19] on X_s(13) never met a bad residue
 # disk: r mod 17 has the single root x = 1, and every disk of U_1 turned out to
 # be good.  C_4 will not be so kind -- (0,0) is a rational point and r(0) = 0 --
-# so before Phase 5 is planned we measure exactly how unkind it is.  This gate
-# is a MEASUREMENT: no new mathematics is implemented, and every number below
-# is meant to be read as an input to the plan.
+# so we measure exactly how unkind it is.  This gate
+# is a MEASUREMENT: no new mathematics is implemented.
 #
 # SOURCES, transcribed.
 #   [Tui16] Def. 2.10, Rmk 2.12.  A point is "very bad" if r(x) = 0 or x = inf;
@@ -29,7 +28,7 @@
 #           second chart) and Section 6.6 the second (Lemma 5.7), used there for
 #           the single leftover disk of (1:1:1).
 #
-# WHAT IS MEASURED, AND WHAT WOULD FALSIFY THE PLAN.
+# WHAT IS MEASURED, AND WHAT WOULD FALSIFY THE APPROACH.
 #   (1) SETUP.  The chart-1 data, and the one fact that makes the census below
 #       legitimate: the affine plane model of C_4 is SMOOTH (over Q, hence over
 #       F_p for every p not dividing the resultant), so affine F_p-points of
@@ -38,7 +37,7 @@
 #   (2) [T] THE BAD DISK CANNOT BE AVOIDED BY CHOOSING p.  (0,0) is a rational
 #       point of C_4 and r(0) = 0, so for EVERY prime the residue disk of (0,0)
 #       is bad.  There is no lucky prime; the leftover-disk step of Section 5.5
-#       is part of Phase 5 whatever else is decided.  Checked here as an
+#       is needed whatever else is decided.  Checked here as an
 #       identity over Q, and then in the table over primes.
 #   (3) THE CENSUS AT p = 13, BY TWO ROUTES that share no code: Sage's places
 #       of degree 1 of the reduction, and brute force on the plane model plus
@@ -48,8 +47,8 @@
 #       what local structure (deg, e_P, and which of Prop. 3.2's two cases).
 #   (5) THE KNOWN RATIONAL POINTS.  All nine affine ones, their disks, and
 #       which of them are bad.  If two of them shared a disk the T_i matrix of
-#       Section 6.4.1 would be built from fewer independent points than Phase 5
-#       assumes, so this is a check and not a display.
+#       Section 6.4.1 would be built from fewer independent points than the
+#       method assumes, so this is a check and not a display.
 #   (6) LEMMA 5.7'S HYPOTHESIS, MEASURED.  The pole divisor of the six phase-4
 #       basis differentials.  If any of them had a pole in the disk of (0,0),
 #       Section 6.6's route would be closed and only a second chart would
@@ -62,8 +61,8 @@
 #       act: teichmuller_point at (0,0), and a local expansion at a bad but not
 #       very bad point.  And the classifier must not be answering "1 bad disk"
 #       by accident: at p = 5, 11, 17, 19, 23 it must return more.
-#   (9) THE TABLE over the small primes, as the planning output.
-#  (10) TIER 2: the one input Lemma 5.7 needs that nothing else in the port has
+#   (9) THE TABLE over the small primes.
+#  (10) the one input Lemma 5.7 needs that nothing else in the port has
 #       had to compute -- int_b^{b'} omega from b = (1,3) to b' = (0,0) -- run
 #       at two ramification degrees, with E063's Q_p-rationality check.  Set
 #       E080_SKIP_INTEGRAL=1 to skip it (the census is unaffected).
@@ -384,12 +383,12 @@ def check_9_table(C):
           "%s -- and of the two only 13 is ordinary (E065(c))" % (ones,))
     info("THE RANGE STOPS AT 37 FOR A MEASURED REASON: the good-reduction test "
          "here is Sage's genus() on the reduction, which costs 6 s at p = 29, "
-         "12 s at p = 31 and 593 s at p = 37.  Nothing in the plan needs a "
+         "12 s at p = 31 and 593 s at p = 37.  Nothing needs a "
          "larger range -- check (2) already covers every prime.")
 
 
 def check_10_integral(C, H):
-    print("(10) TIER 2: the single integral Lemma 5.7 needs, int_b^{b'} omega")
+    print("(10) the single integral Lemma 5.7 needs, int_b^{b'} omega")
     if os.environ.get("E080_SKIP_INTEGRAL"):
         info("skipped (E080_SKIP_INTEGRAL is set)")
         return

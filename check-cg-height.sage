@@ -41,9 +41,8 @@
 #       ALGORITHM (Harvey/Mazur--Stein--Tate) is no longer trusted either; only
 #       the characterisation is used.
 #
-#   (3) c, equivalently E2.  CLOSED (2026-08-31), by the CM structure of the
-#       curve plus Mazur--Stein--Tate's normalisation, which the user supplied
-#       the same day.  Two things en route:
+#   (3) c, equivalently E2.  CLOSED, by the CM structure of the
+#       curve plus Mazur--Stein--Tate's normalisation.  Two things en route:
 #         (a) group (D): quadraticity does NOT pin c.  h_c(2G) - 4 h_c(G) and
 #             h_c(3G) - 9 h_c(G) sit at valuation 28--31 against a working
 #             precision of 32 for every c tried, c = 0 included.  So the cheap

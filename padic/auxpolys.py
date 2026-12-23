@@ -1,5 +1,5 @@
 r"""
-auxpolys --- E048 Phase 1, first half: the auxiliary data of Tuitman's
+auxpolys --- E048: the auxiliary data of Tuitman's
 algorithm for a curve given by a plane model.
 
 Source: J. Tuitman, *Counting points on curves using a map to P^1*,
@@ -104,7 +104,7 @@ class TuitmanCurve(object):
         # and every use of it -- omega = (...)dx/r, s = r/(dQ/dy), the ideal (r)
         # of Proposition 3.12, the expansions of Proposition 3.4 -- is either
         # invariant or scales uniformly, so this changes no dimension and no
-        # kernel.  It is needed from Phase 2 on: division with remainder by r
+        # kernel.  It is needed by the p-adic stage: division with remainder by r
         # over Z/p^N (the r-adic representation of Section 4.2) wants a monic
         # divisor.  The p-integrality of s under this choice is checked in
         # padic/radic.py rather than assumed.

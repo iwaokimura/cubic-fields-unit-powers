@@ -1,4 +1,4 @@
-# check-phase2-frobenius.sage --- E057 (E048 Phase 2) GATE, part 3.
+# check-phase2-frobenius.sage --- E057: the matrix of Frobenius, part 3.
 #
 # The matrix Phi of Frobenius on H^1_rig(X) and chi(T) = det(1 - Phi T),
 # against three independent computations of the same polynomial.
@@ -9,8 +9,7 @@
 #          method; and
 #     (ii) Sage's own frobenius_polynomial() for the hyperelliptic curve; and
 #     (iii) the reverse characteristic polynomial of Sage's
-#          matrix_of_frobenius_hyperelliptic (Kedlaya), which is the gate the
-#          plan names.
+#          matrix_of_frobenius_hyperelliptic (Kedlaya).
 #
 #   GATE B (C_4).  chi(T) equals the L-polynomial from place counts, AND it
 #   factors as (1 - a_p(E) T + p T^2) * (integral quartic), the quartic being
@@ -19,7 +18,7 @@
 #   geometry and not merely some correct zeta function.
 #
 # Also reported, per case: the p-adic precision actually surviving the
-# reductions (the plan's risk 3), and the margin by which the rounding of the
+# reductions, and the margin by which the rounding of the
 # coefficients of chi to integers is determined.
 #
 # Run: sage check-phase2-frobenius.sage
@@ -77,8 +76,8 @@ def frobenius_certified(C, H, p, N, need, g, step=4, cap=40):
     is that of Phi minus (2g-1)(-ord_p(Phi)) when ord_p(Phi) < 0 (Tuitman,
     Remark 4.5); needed_precision() alone assumes ord_p(Phi) >= 0, which
     fails for y^2 = x^7 - 1 at p = 5 in this basis (ord_p(Phi) = -1).
-    Until 2026-11-04 N was not raised and the precision of chi was taken to
-    be that of Phi."""
+    (An earlier version did not raise N and took the precision of chi to
+    be that of Phi.)"""
     N0 = N
     while True:
         FM = FrobeniusMatrix(C, H, p, N)
@@ -168,9 +167,9 @@ def needed_precision(p, g):
 # E047's Prym local factors, from check-prym-lfun.gp's localfac(p), which
 # returns [c1, c2] with c1 = sum(alpha_i) = a_p(P) and c2 the x^2 coefficient of
 # the characteristic polynomial of Frobenius.  Regenerate with
-#     sed '$d' check-prym-lfun.gp > /tmp/lib.gp
-#     echo 'for(i=1,4, my(p=[5,7,11,13][i]); print(p,"  ",localfac(p)));' > /tmp/q.gp
-#     gp -q /tmp/lib.gp /tmp/q.gp < /dev/null
+#     sed '$d' check-prym-lfun.gp > lib.gp
+#     echo 'for(i=1,4, my(p=[5,7,11,13][i]); print(p,"  ",localfac(p)));' > q.gp
+#     gp -q lib.gp q.gp < /dev/null
 # In our normalisation L_P(T) = prod(1 - alpha_i T) = 1 - c1 T + c2 T^2 + ...
 E047_PRYM = {5: (-4, 10), 7: (-3, 6), 11: (-2, 18), 13: (-1, 8)}
 

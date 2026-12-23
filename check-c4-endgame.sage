@@ -15,7 +15,7 @@
 # in the Coleman--Gross normalisation.  The assembly's B_11, H_1, H_2 are all in
 # the port's theta-normalisation, and E101 measured the one scalar between them,
 # theta = epsilon * h_p with epsilon = 1/2, on an independent bielliptic curve
-# at two primes.  E105's next step already reads E093's c_3 that way
+# at two primes.  E105 already reads E093's c_3 that way
 # (h_3 = -m_2/2 log 3 = 2 c_3).  Hence
 #     b_assembly = epsilon * b_CG = b_CG / 2,
 # and this is what the gate uses.  b_CG and 2 b_CG are carried alongside as
@@ -370,7 +370,7 @@ def main():
           "kappa' and delta_11 are independent in the Prym plane (determinant "
           "of valuation %s against the certificate p^%d)"
           % (vz(Bas.determinant(), cert+4), cert))
-    # 2026-10-28 (E142).  BDMTV (Annals 189, Section 1.4) also assume that the
+    # E142.  BDMTV (Annals 189, Section 1.4) also assume that the
     # closure of J(Q) in J(Q_p) has finite index, i.e. that the abelian
     # logarithms of J(Q) span H^0(Omega)^* over Q_p.  kappa' and delta_11 are
     # the Prym (sigma-anti-invariant) coordinates of AJ_b(sigma b) and of
@@ -660,9 +660,9 @@ def main():
           "without it"
           % (ntz[0][0] if ntz else "?"))
 
-    # 2026-10-28 (E141).  Group (7b)'s evenness is MEASURED: the odd
+    # E141.  Group (7b)'s evenness is MEASURED: the odd
     # coefficients are below the reliability, not proved zero, so it cannot
-    # exclude a second Q_13-zero next to (0,0).  paper2 now decides this disk by
+    # exclude a second Q_13-zero next to (0,0).  paper2 decides this disk by
     # a counting argument that uses no evenness.  Suppose z_1 != (0,0) is a
     # rational point on ](0,0)[.  Then so is sigma(z_1), and sigma(z_1) != z_1
     # because (0,0) is the only point of C_4(Q_13) fixed by sigma (checked

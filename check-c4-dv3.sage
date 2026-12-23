@@ -2,8 +2,8 @@
 ##
 ## paper2's rem:certificate discloses one third-party input: the regular models
 ## on which the local heights away from p are read off.  They came from Magma's
-## RegularModel (E103 at l = 2, E105 at l = 3), via magma_free.  RegularModel is
-## Steve Donnelly's implementation and HAS NO PUBLISHED ALGORITHM -- the only
+## RegularModel (E103 at l = 2, E105 at l = 3), via the Magma Online Calculator.  RegularModel
+## has NO PUBLISHED DESCRIPTION OF ITS ALGORITHM -- the only
 ## published description of what it does is three lines in van Bommel,
 ## "Efficient computation of BSD invariants in genus 2" (arXiv:2002.04667) 2.1.
 ## So there is nothing to port.  This script does not port it.  It builds a
@@ -13,7 +13,7 @@
 ##     Duke Math. J. 170 (2021), no. 11, 2519-2574.
 ##
 ## SOURCE VERSION.  Implemented from arXiv:1807.00025v2 (2021-01-10).  The published
-## version was not consulted (user decision, 2026-08-29; E125 8.1).  All
+## version was not consulted.  All
 ## numbering below is v2's.  The statements used, one per line, so that a later
 ## comparison with the published version is a matter of reading this list:
 ##
@@ -61,7 +61,7 @@ load('dv-model-lib.sage')
 # =====================================================================
 CHARTS = [(QQ(-1)/2, -9), (QQ(1)/4, -9), (4, -9)]
 print("=== check-c4-dv3.sage --- E125: the regular model of C_4 over Z_3, without Magma ===")
-print("    source: arXiv:1807.00025v2 (published version not consulted; E125 8.1)")
+print("    source: arXiv:1807.00025v2 (published version not consulted)")
 
 results = []
 for (a, b) in CHARTS:

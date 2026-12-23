@@ -44,7 +44,7 @@
 ## points, degree two: the proof closes, and E029(e) is [T], not [T(CAS)].
 
 import sys
-## --- E119 gate harness (added 2026-08-19; see E119) ---
+## --- E119 gate harness ---
 import sys as _sys
 FAIL = []
 def check(c, msg):

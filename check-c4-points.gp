@@ -11,14 +11,14 @@
 \\        #{smooth affine points} > 2q+2   ==>   X is NOT hyperelliptic,
 \\ with no appeal to the canonical-map computation of check-c4-modp.sage.
 \\
-\\ BOUNDING EXPECTATIONS FIRST (Commandment VIII).  By Weil,
+\\ BOUNDING EXPECTATIONS FIRST.  By Weil,
 \\ #X(F_q) <= q+1+6*sqrt(q), and q+1+6*sqrt(q) > 2q+2 forces q < 34.  So the
 \\ test can only ever fire for q <= 33, and then only if C_4 is close to maximal
 \\ for genus 3 -- the record values N_q(3) are tabulated at manypoints.org.
 \\ This script measures whether that actually happens.  It does not: see the
 \\ verdict at the end, and E035(f).
 
-\\ --- E119 gate harness (added 2026-08-19; see E119) ---
+\\ --- E119 gate harness ---
 FAIL = 0;
 check(c, msg) = { if(!c, printf("   [FAIL] %s\n", msg); FAIL++); return(c); };
 \\ --- end gate harness ---

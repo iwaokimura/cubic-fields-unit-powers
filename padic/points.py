@@ -1,5 +1,5 @@
 r"""
-points --- E048 Phase 3 (E060, E062): points of X(K), local
+points --- E048 (E060, E062): points of X(K), local
 coordinates, and power series expansions.
 
 Source: J. S. Balakrishnan and J. Tuitman, *Explicit Coleman integration for
@@ -30,8 +30,8 @@ a gap in the port, recorded as such, and are not needed for the rational points
 of C_4, whose four points at infinity are the roots of w^4 - 6w^2 + 27 and so
 are not Q-rational.  The constructor refuses a point flagged as infinite, and
 a point given by finite coordinates with ord_p(x(P)) < 0, which lies in an
-infinite (hence bad) residue disk.  (Until 2026-11-04 the second kind was
-accepted and classified as good.)
+infinite (hence bad) residue disk.  (An earlier version accepted the
+second kind and classified it as good.)
 
 THE RAMIFIED CASE, AND THE TRAP IT CARRIES.  Over an Eisenstein extension K of
 Q_p, Sage's ``valuation()`` counts powers of the uniformiser pi, not of p:
@@ -116,8 +116,8 @@ class CurvePoint(object):
 
         x(P) is integral here: a point given by finite coordinates with
         ord_p(x(P)) < 0 lies in an infinite (hence bad) disk, which is out of
-        scope, and the constructor refuses it (until 2026-11-04 it was
-        accepted, and this test then called it good).
+        scope, and the constructor refuses it (an earlier version
+        accepted it, and this test then called it good).
 
         The threshold is ord_p > 0 and NOT ord_p >= 1: the residue field of
         K = Q_p(p^{1/e}) is still F_p, so the residue disks are cut out by the
@@ -236,7 +236,8 @@ def teichmuller_point(P, iterations=None):
     The hypotheses are enforced: a point of a bad disk, or one where dQ/dy is
     not a unit, is refused rather than approximated.  The residue point being
     F_p-rational is not checked directly -- it is implied for every point of
-    X(Q_p), which is the only case Phase 4 needs -- but a failure would show up
+    X(Q_p), which is the only case the quadratic Chabauty computation
+    needs -- but a failure would show up
     at once as x(P)^{p^k} leaving the disk, and that IS checked.
     """
     RR = P.RR

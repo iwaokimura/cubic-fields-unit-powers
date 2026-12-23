@@ -1,4 +1,8 @@
-# check-phase4-basis.sage --- E065 (E048 Phase 4) GATE, part 5.
+# check-phase4-basis.sage --- E065: the adapted basis, part 5.
+#
+# NB: the numbers of [BDM+19] in this file, and every formula called "printed",
+# are those of arXiv:1711.05846v1; where this file finds such a formula wrong,
+# the published version (Ann. of Math. 189 (2019)) corrects it.
 #
 # E070.  The height of [BDM+19] Lemma 5.4,
 #

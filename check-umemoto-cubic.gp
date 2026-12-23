@@ -1,12 +1,10 @@
-\\ check-umemoto-cubic.gp --- E026 (e): Umemoto's observation of 2026-08-12.
+\\ check-umemoto-cubic.gp --- E026 (e): Umemoto's observation.
 \\
-\\ NOTATION POLICY (author's decision, 2026-08-12).  The sequel keeps the notation
-\\ of paper 1 -- (A,B) as in its Theorem 5.1, the branch formulas (5.1), the sequences
-\\ l_k, f_k with l_k + f_k*sqrt(3) = (2+sqrt(3))^k, and eta_b, eta_0 as in the Setup
-\\ -- and does not adopt the notation of the source of an observation.  Everything
-\\ below is therefore stated in paper 1's symbols.
+\\ NOTATION.  Everything below is stated in the notation of paper 1 -- (A,B) as
+\\ in its Theorem 5.1, the branch formulas (5.1), the sequences l_k, f_k with
+\\ l_k + f_k*sqrt(3) = (2+sqrt(3))^k, and eta_b, eta_0 as in the Setup.
 \\
-\\ THE OBSERVATION (as communicated by the author, in our notation).  For a b at
+\\ THE OBSERVATION (H. Umemoto), in paper 1's notation.  For a b at
 \\ which eta_b is NOT the fundamental unit, the fundamental unit of K_b is a root of
 \\ a cubic equation whose coefficients are given by Fibonacci-Lucas type sequences
 \\ built from the solutions of the Pell equation D^2 - 3E^2 = 1.
@@ -50,7 +48,7 @@
 \\ Usage:  gp -q check-umemoto-cubic.gp        (about a second)
 
 default(realprecision, 60);
-\\ --- E119 gate harness (added 2026-08-19; see E119) ---
+\\ --- E119 gate harness ---
 FAIL = 0;
 check(c, msg) = { if(!c, printf("   [FAIL] %s\n", msg); FAIL++); return(c); };
 \\ --- end gate harness ---

@@ -31,10 +31,9 @@
 \\     with c^2 the constant above -- i.e. to the statement that the explicit
 \\     cofactor is NOT close to a perfect square.
 \\
-\\ WHAT REMAINS -- and what the literature does NOT give.  (An earlier version of
-\\ this header said the kappa statement is "of a kind that squares in Lucas
-\\ sequences settle effectively".  That was wrong; see E032, Analysis,
-\\ and commit 0b24d56.)
+\\ WHAT REMAINS -- and what the literature does NOT give.  (The kappa
+\\ statement is NOT "of a kind that squares in Lucas sequences settle
+\\ effectively", as an earlier version of this header said.)
 \\   Our sequences are f_n = U_n(4,1), l_n = V_n(4,1)/2.  Bugeaud-Mignotte-Siksek
 \\   (Ann. of Math. 163 (2006), 969-1018) is about THE Fibonacci and THE Lucas
 \\   sequence, (P,Q) = (1,-1): not applicable.  Ribenboim-McDaniel (JNT 58 (1996),
@@ -53,7 +52,7 @@
 \\ Usage:  gp -q check-bsquare.gp        (about 2 seconds)
 
 default(realprecision, 50);
-\\ --- E119 gate harness (added 2026-08-19; see E119) ---
+\\ --- E119 gate harness ---
 FAIL = 0;
 check(c, msg) = { if(!c, printf("   [FAIL] %s\n", msg); FAIL++); return(c); };
 \\ --- end gate harness ---

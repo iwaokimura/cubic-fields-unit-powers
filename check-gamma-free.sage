@@ -45,8 +45,7 @@
 #
 # WHAT THE GATE FINDS.  The resulting admissibility criterion is entirely local
 # (group (A)), and solving it by hand gives a SINGLE representative admissible
-# at ALL NINE points -- no per-point choice, which is what PLAN section 1-4
-# had budgeted for:
+# at ALL NINE points -- no per-point choice of representative is needed:
 #
 #     psi = (t+3) w  :  Z''_{(t+3)w} is admissible for every one of the nine.
 #
@@ -252,7 +251,7 @@ ALT = Rep2((tf * tf - tf + 1) * wf, "Z''_{(t^2-t+1)w}")
 
 
 # ===========================================================================
-# (A)  STAGE 0 -- the admissibility criterion, and it is purely local.
+# (A)  The admissibility criterion, and it is purely local.
 # ===========================================================================
 
 def coeff_local(psi, zn, x0):
@@ -273,7 +272,7 @@ def coeff_local(psi, zn, x0):
 
 
 def usable_local(psi, zn):
-    """PLAN section 1-2's criterion, made complete and stated locally."""
+    """The admissibility criterion, complete and stated locally."""
     for x in (BNAME, zn):
         if val_at(psi, x) is None:
             return False
@@ -286,7 +285,7 @@ def usable_local(psi, zn):
 
 
 def group_A(FAMILY):
-    print("(A) STAGE 0: THE ADMISSIBILITY CRITERION IS LOCAL, AND IT IS RIGHT")
+    print("(A) THE ADMISSIBILITY CRITERION IS LOCAL, AND IT IS RIGHT")
     info("Balakrishnan--Dogra QC1 section 6.4 asks that Z meet X_1, X_2, Delta "
          "properly AND avoid (b,b) and (z,z); E133 group (A) showed the second "
          "clause is what makes the local height representative-independent, and "
@@ -299,8 +298,8 @@ def group_A(FAMILY):
     info("   and coeff_{x_0} D''  =  -ord(w^2-3(t-1)^2) - 2[ord(psi) - ord(w)] "
          "+ sum_{x in {b,z}} ( [ord(t-t(x)) - 1_{x_0=x} - 1_{x_0=sigma x}] "
          "+ 2[ord(psi+psi(x)) - 1_{x_0=sigma x}] ).")
-    info("PLAN section 1-2 had only the two diagonal conditions and the single "
-         "coefficient e_psi(sigma b) = 1.  The complete criterion has one more "
+    info("Besides the two diagonal conditions and the single "
+         "coefficient e_psi(sigma b) = 1, the complete criterion has one more "
          "term, ord_{x_0}(psi + psi(x)) with x the OTHER point: psi(z) = -psi(b) "
          "puts b into i_2^*C''_psi.  That is why psi = w fails at t = -1 as well "
          "as at sigma b (w(-1,-3) = -3 = -w(b)), and why psi = tw fails at "
@@ -333,11 +332,11 @@ def group_A(FAMILY):
 
 
 # ===========================================================================
-# (B)  STAGE 1 -- div(psi_1 + psi_2) = Gamma_sigma + C''_psi.
+# (B)  div(psi_1 + psi_2) = Gamma_sigma + C''_psi.
 # ===========================================================================
 
 def group_B(FAMILY):
-    print("(B) STAGE 1: div(psi_1+psi_2) = Gamma_sigma + C''_psi, MULTIPLICITY 1")
+    print("(B) div(psi_1+psi_2) = Gamma_sigma + C''_psi, MULTIPLICITY 1")
     info("psi o sigma = -psi, so (psi_1+psi_2)(P,sigma P) = psi(P) - psi(P) = 0: "
          "Gamma_sigma is a component.  Delta is not, because (psi_1+psi_2)|_Delta "
          "= 2 psi, not identically 0.")
@@ -381,8 +380,7 @@ def group_B(FAMILY):
     info("*** THE POLE TERM IS LOAD-BEARING.  Drop div_inf(psi) from i_Delta^*C'' "
          "and deg D''(b,z) comes out 2 deg psi instead of 0.  Geometrically "
          "{psi_1 = -psi_2} passes through (P,P) at every pole P of psi, where "
-         "the two poles cancel; PLAN section 1-2 wrote the criterion only for "
-         "non-poles and so did not see it. ***")
+         "the two poles cancel. ***")
     for (nm_, rep) in FAMILY:
         bad = [zn for zn in NM if rep.D(zn).degree() != 0]
         check(not bad, "   %-22s deg D''(b,z) = 0 at all nine z" % nm_)
@@ -456,8 +454,8 @@ def group_C(FAMILY):
             nprin += 1 if ok else 0
     check(nprin == len(FAMILY) * 9,
           "*** all %d differences D'' - D' are EXHIBITED as -2 div(g_F): the "
-          "moved cycle computes the SAME divisor class, which is why stages "
-          "3a/3b test the geometry and not the bookkeeping.  This is stronger "
+          "moved cycle computes the SAME divisor class, which is why groups "
+          "(E)/(F) test the geometry and not the bookkeeping.  This is stronger "
           "than a Riemann--Roch existence test, and it re-derives the three "
           "pullback formulas of group (B) independently -- if any of them were "
           "wrong the identity would fail ***" % nprin)
@@ -472,11 +470,11 @@ def group_C(FAMILY):
 
 
 # ===========================================================================
-# (D)  STAGE 2 -- the admissibility table, and the single representative.
+# (D)  The admissibility table, and the single representative.
 # ===========================================================================
 
 def group_D(FAMILY, SINGLE):
-    print("(D) STAGE 2: WHICH REPRESENTATIVES ARE ADMISSIBLE WHERE")
+    print("(D) WHICH REPRESENTATIVES ARE ADMISSIBLE WHERE")
     print("      %-24s %s" % ("representative", "".join("%-8s" % COORD[n][0]
                                                         for n in NM)))
     rows = [("Z'_t (E133)", REP_T), ("Z'_{t+2w} (E133)", REP_P)] + \
@@ -489,10 +487,9 @@ def group_D(FAMILY, SINGLE):
           and not REP_P.usable("(0,0)") and not REP_P.usable(SIGMA[BNAME]),
           "E133's two representatives fail at exactly z = (0,0) and z = sigma b")
     check(all(MASTER.usable(zn) for zn in NM),
-          "*** %s IS ADMISSIBLE AT ALL NINE POINTS.  PLAN section 1-4 budgeted "
-          "for a per-point choice of representative (Z''_w at (0,0), Z''_tw at "
-          "sigma b) because section 1-3 found no single psi; solving the "
-          "criterion of group (A) instead of guessing gives one ***" % MASTER.name)
+          "*** %s IS ADMISSIBLE AT ALL NINE POINTS.  No per-point choice of "
+          "representative (Z''_w at (0,0), Z''_tw at sigma b) is needed: "
+          "solving the criterion of group (A) gives a single psi ***" % MASTER.name)
     check(len(SINGLE) >= 5,
           "   and it is not isolated: %d of the tested psi = h(t) w are "
           "admissible at all nine, namely h = %s"
@@ -502,7 +499,7 @@ def group_D(FAMILY, SINGLE):
          "(so that e_psi(b) = 1), and w(z)^2 h(t_z)^2 != w(b)^2 h(1)^2 for "
          "t_z = -1, -2, -1/11.  h = t-1 fails everywhere (psi(b) = 0); h = t+5 "
          "fails only at t = -2 because 36*9 = 9*36; h = t fails at (0,0) and "
-         "(-1,3) as PLAN section 1-3 found.")
+         "(-1,3).")
     info("Gamma_sigma and Delta are both absent from Z''_psi = -C_2 - 2C''_psi "
          "+ (trivial): Delta is not a component of div(psi_1+psi_2) nor of "
          "div(t_1-t_2) - Delta - Gamma_sigma - (trivial) = C_2, and Gamma_sigma "
@@ -788,17 +785,17 @@ def plane_contact(n1, n2, ell):
 
 
 # ===========================================================================
-# (E)  STAGE 3a -- the good primes, where the answer is known to be 0.
+# (E)  The good primes, where the answer is known to be 0.
 # ===========================================================================
 
 GOOD = [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43]
 SAGE_BUDGET = 90        # seconds allowed to the answer-key route per place
 
 def group_E(FAMILY):
-    print("(E) STAGE 3a: THE GOOD PRIMES -- h_ell(z-b,D''(b,z)) MUST BE 0")
+    print("(E) THE GOOD PRIMES -- h_ell(z-b,D''(b,z)) MUST BE 0")
     info("Balakrishnan--Dogra QC1 Theorem 1.2(i): h_v vanishes at a prime of "
-         "potential good reduction.  This runs BEFORE ell = 2, 3 (Commandment "
-         "II): the answer here is known in advance and independent of E093.")
+         "potential good reduction.  This runs BEFORE ell = 2, 3: "
+         "the answer here is known in advance and independent of E093.")
     info("method (1) runs for EVERY representative, including deg psi = 12.  It "
          "used to be capped at deg psi <= 8 because Sage's primes_above builds "
          "the full ring of integers, whose cost is factoring the polynomial "
@@ -935,7 +932,7 @@ def group_E2(FAMILY):
 
 
 # ===========================================================================
-# (F)  STAGE 3b -- ell = 3, then ell = 2.
+# (F)  ell = 3, then ell = 2.
 # ===========================================================================
 
 def build_round1(ell, hpoly=None):
@@ -1030,7 +1027,7 @@ MEASURED = {3: {"(1,3)": QQ(0), "(1,-3)": QQ(0),
 
 
 def group_F(MODELS, FAMILY):
-    print("(F) STAGE 3b: ell = 3, THEN ell = 2 -- THE EXACT VALUES AT ALL NINE")
+    print("(F) ell = 3, THEN ell = 2 -- THE EXACT VALUES AT ALL NINE")
     info("h_ell(z-b,D'')/log ell = v_ell(g(z)/g(b)) + (bar z - bar b . bar E_0) "
          "+ Lambda(z-b,E_0), on E125/E128--E130's regular model, where every "
          "horizontal divisor is a rational section.")
@@ -1171,7 +1168,7 @@ def group_G(MODELS, derived, FAMILY):
 
 
 # ===========================================================================
-# (H)  The search of PLAN section 1-5.
+# (H)  The search for a single representative.
 # ===========================================================================
 
 def single_search():
@@ -1191,9 +1188,8 @@ def single_search():
 
 
 def group_H(SINGLE, TESTED):
-    print("(H) PLAN SECTION 1-5: IS THERE A SINGLE psi GOOD AT ALL NINE POINTS?")
-    info("PLAN section 1-5 left this undecided and section 1-4 arranged to do "
-         "without it.  Group (A)'s criterion answers it by inspection: psi = "
+    print("(H) IS THERE A SINGLE psi GOOD AT ALL NINE POINTS?")
+    info("Group (A)'s criterion answers this by inspection: psi = "
          "h(t) w is admissible at all nine iff h has no zero at t = 1, -1, -2, "
          "-1/11, 0; h'(1) != 0; and 9 h(1)^2 differs from 9 h(-1)^2, 36 h(-2)^2 "
          "and (225/121) h(-1/11)^2.")
@@ -1215,7 +1211,7 @@ def group_H(SINGLE, TESTED):
               % (nm_, want, gotall[0] if gotall else "?"))
     check(len(SINGLE) >= 5,
           "*** %d of the %d tested psi are admissible at all nine points: h = %s.  "
-          "So PLAN section 1-4's per-point choice of representative is NOT needed, "
+          "So a per-point choice of representative is NOT needed, "
           "and the per-point construction survives only as an independent check "
           "in groups (E) and (F) ***"
           % (len(SINGLE), len(TESTED), ", ".join(h for (h, _) in SINGLE)))
@@ -1312,7 +1308,7 @@ def main():
 
     t0 = time.time()
     SINGLE, TESTED = single_search()
-    print("   [search of PLAN section 1-5: %.0f s]" % (time.time() - t0))
+    print("   [single-representative search: %.0f s]" % (time.time() - t0))
     sys.stdout.flush()
     FAMILY = [(MASTER.name, MASTER), (ALT.name, ALT),
               (REP_W2.name, REP_W2), (REP_TW2.name, REP_TW2)]

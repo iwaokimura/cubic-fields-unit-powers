@@ -1,4 +1,8 @@
-# check-phase4-frob.sage --- E065 (E048 Phase 4) GATE, part 7.
+# check-phase4-frob.sage --- E065: the Frobenius structure, part 7.
+#
+# NB: the numbers of [BDM+19] in this file, and every formula called "printed",
+# are those of arXiv:1711.05846v1; where this file finds such a formula wrong,
+# the published version (Ann. of Math. 189 (2019)) corrects it.
 #
 # E072.  Equation (22) of [BDM+19] §5.2: the Frobenius structure on A_Z, i.e.
 # the matrix G = [[1,0,0],[f,F,0],[h,g^T,p]] solving the gauge equation
@@ -52,7 +56,7 @@
 # mention and which E068-E070 did not feel: the Hodge side runs in the function
 # field over Q and takes b = (0,0) for C_4 quite happily, but r(0) = 0 there, so
 # the r-adic representation of f, g, h does not converge in that disk ([BT]
-# Prop 4.3, Rmk 4.4) and no value at b can be read off.  Phase 4 therefore moves
+# Prop 4.3, Rmk 4.4) and no value at b can be read off.  This computation therefore moves
 # C_4's base point to the rational point (t,w) = (1,3), which is good at p = 13
 # and, as check (7) measures, Teichmuller.  gamma_Fil must be renormalised at
 # the same b before Lemma 5.4 is assembled.

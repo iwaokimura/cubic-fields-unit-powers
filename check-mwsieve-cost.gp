@@ -1,5 +1,5 @@
 \\ check-mwsieve-cost.gp --- COST MODEL for the Mordell-Weil sieve on n
-\\ (E040 Next Step (i)).  This script runs NO sieve.  It measures the three
+\\ (cf. E040).  This script runs NO sieve.  It measures the three
 \\ constants the estimate needs, and nothing else:
 \\
 \\   (1) the per-prime cost  c(p)  of building the condition

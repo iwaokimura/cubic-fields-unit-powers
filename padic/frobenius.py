@@ -1,5 +1,5 @@
 r"""
-frobenius --- E048 Phase 2 (E057), third part: the matrix of
+frobenius --- E048 (E057): the matrix of
 Frobenius on H^1_rig(X) and the polynomial chi(T).
 
 Source: J. Tuitman, *Counting points on curves using a map to P^1*,
@@ -297,14 +297,14 @@ class FrobeniusMatrix(object):
         what says whether the rounding is determined.  It is the certified
         precision of Phi when ord_p(Phi) >= 0; otherwise the further loss
         (2g-1) (-ord_p(Phi)) of Tuitman's Remark 4.5 (arXiv v2 numbering,
-        n = 1) is subtracted.  (Until 2026-11-04 that case was not checked.)
+        n = 1) is subtracted.  (An earlier version did not check that case.)
         As in Tuitman (arXiv v2, proof of Prop. 4.4), only
         the BOTTOM half c_0, ..., c_g is rounded: these satisfy
         |c_k| <= binomial(2g,k) p^{k/2} <= binomial(2g,g) p^{g/2}, so
         p^cert > 2 binomial(2g,g) p^{g/2} pins them.  The top half is then
         given by the functional equation c_{2g-k} = p^{g-k} c_k.  (The top
         coefficients themselves reach p^g = c_{2g}, so rounding them at the
-        same precision would NOT be determined; until 2026-11-04 this method
+        same precision would NOT be determined; an earlier version of this method
         rounded all 2g+1 of them.)  Where cert does pin a top coefficient as
         well, its rounding is compared with the functional equation and a
         mismatch raises.

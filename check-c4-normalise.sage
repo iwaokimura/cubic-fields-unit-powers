@@ -1,5 +1,5 @@
 r"""
-check-c4-normalise.sage --- E110 (Tier 2): the Coleman-Gross normalisation of
+check-c4-normalise.sage --- E110: the Coleman-Gross normalisation of
 the third-kind differential with residue divisor kappa' = [sigma b] - [b].
 
 E109 built omega_0 with residue divisor exactly kappa' and showed that
@@ -33,7 +33,7 @@ and alpha is exactly the H^1_dR(X)-part of the last column of E109's 7 x 7
 matrix.  The normalisation is then omega_{kappa'} = omega_0 - h with h the
 Fil^1-component of Psi(omega_0) in Fil^1 (+) W, because Psi(h) = h.
 
-SOURCE CONSULTED AFTERWARDS, per the project's method policy: [BDMTV2023,
+SOURCE CONSULTED AFTERWARDS: [BDMTV2023,
 Algorithm 3.5] (arXiv:2101.01862v4) states exactly this -- its step 2
 computes Psi(omega) by residues and subtracts sum_{i<g} b_i omega_i, and its
 step 3 records the Frobenius equivariance Psi(phi^* omega - p omega) =
@@ -336,7 +336,7 @@ def main():
 
     # ------------------------------------------------------------ group (6)
     print("(6) WHAT REMAINS")
-    info("omega_{kappa'} is now pinned.  Tier 3 is the integral")
+    info("omega_{kappa'} is now pinned.  What remains is the integral")
     info("    h_p(kappa', delta_11) = int_{sigma x_11}^{x_11} omega_{kappa'}")
     info("      = int_{sigma x_11}^{x_11} omega_0 + c_1 I_1 + c_2 I_2,")
     info("with I_1, I_2 the Coleman integrals of dx/Q_y and x dx/Q_y between "

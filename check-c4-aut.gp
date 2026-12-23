@@ -20,8 +20,8 @@
 \\ Note the shape 27 T(T^3 - 4Z^3): the four fixed points of the involution are
 \\ [0:0:1] together with the three points T^3 = 4Z^3, i.e. THE CUBE ROOTS OF 4 --
 \\ the same 4 that runs through this whole project (b^3 = 4 mod p^2, b^3 - 4 in
-\\ the discriminant).  Whether that is a coincidence is left open; see
-\\ E037 Next Steps.
+\\ the discriminant).  Whether that is a coincidence is left open here
+\\ (check-c4-prym-rr.gp explains it).
 \\
 \\ THE QUOTIENT.  Four fixed points, so Riemann-Hurwitz gives
 \\        2*3 - 2 = 2(2g' - 2) + 4  =>  g' = 1 ,
@@ -29,7 +29,7 @@
 \\ = 0, i.e. y^2 = 9(t-1)^4 - 27t^4 + 108t.  Section 4 identifies that curve.
 
 \\ variable priority: x,y,z (the plane model) must outrank X,Y,Z (the quartic)
-\\ --- E119 gate harness (added 2026-08-19; see E119) ---
+\\ --- E119 gate harness ---
 FAIL = 0;
 check(c, msg) = { if(!c, printf("   [FAIL] %s\n", msg); FAIL++); return(c); };
 \\ --- end gate harness ---
@@ -187,6 +187,6 @@ print("      lower genus -- there is no second elliptic curve to play off.");
 print("  [OPEN] rank 1 (not 0) means the map to E does not by itself finish E030:");
 print("      E(Q) is infinite.  What it buys is Jac(C_4) ~ E x P with P the");
 print("      2-dimensional Prym, so classical Chabauty needs only rank P <= 1.");
-print("      That is the next computation.");
+print("      check-c4-prym.gp takes up the Prym.");
 
 printf("\nE037 GATE: %s   (%d failures)\n", if(FAIL, "*** RED ***", "GREEN"), FAIL);

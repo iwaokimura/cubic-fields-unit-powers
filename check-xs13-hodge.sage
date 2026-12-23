@@ -1,4 +1,8 @@
-# check-xs13-hodge.sage --- E065 (E048 Phase 4) GATE, part 10.
+# check-xs13-hodge.sage --- E065: [BDM+19] on X_s(13).
+#
+# NB: the numbers of [BDM+19] in this file, and every formula called "printed",
+# are those of arXiv:1711.05846v1; where this file finds such a formula wrong,
+# the published version (Ann. of Math. 189 (2019)) corrects it.
 #
 # E075.  The PUBLISHED VALUES of [BDM+19] §6.1, Hodge half.  Everything E068 to
 # E074 built has so far been checked against itself, against point counts and

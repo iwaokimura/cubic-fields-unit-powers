@@ -8,7 +8,7 @@
 \\ Classical Chabauty needs rank Jac < g = 3, i.e. needs rank P(Q) <= 1.  This
 \\ script estimates rank P.
 \\
-\\ WHAT CAN AND CANNOT BE PROVED HERE (Commandment VIII, before implementing).
+\\ WHAT CAN AND CANNOT BE PROVED HERE (decided before implementing).
 \\ Computing rank P(Q) is a descent on an abelian surface, and neither PARI/GP
 \\ nor Sage implements that.  So an unconditional [T] is NOT available and is not
 \\ attempted.  What IS cheap and exact is the trace of Frobenius:
@@ -27,7 +27,7 @@
 
 default(parisize, 900000000);
 
-\\ --- E119 gate harness (added 2026-08-19; see E119) ---
+\\ --- E119 gate harness ---
 FAIL = 0;
 check(c, msg) = { if(!c, printf("   [FAIL] %s\n", msg); FAIL++); return(c); };
 \\ --- end gate harness ---

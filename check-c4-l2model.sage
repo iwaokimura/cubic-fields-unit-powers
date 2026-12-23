@@ -16,9 +16,9 @@
 #       genus from the geometric genera (g - sum m_i delta_i: M right and
 #       every component regular);
 #   (F) the contraction of the two (-1)-curves against Magma's model
-#       (report of section E103), matrix and multiplicities;
+#       (E103), matrix and multiplicities;
 #   (G) the reduction of the nine rational points, to the point and not only
-#       to the component (what section E127 Addendum 3 needed);
+#       to the component (needed in E127);
 #   (H) the local intersection pairing Lambda_2 of section E104;
 #   (I) the independent checks on M: SNF, |det M^(i)| = |Phi| m_i^2.
 #
@@ -221,7 +221,7 @@ for (nm, _, _) in PTS:
 check("sigma separates the pair over t = 1", sep["(1,3)"], True)
 check("sigma separates the pair over t = -1", sep["(-1,3)"], True)
 check("sigma separates the pair over t = -1/11", sep["(-1/11,15/11)"], True)
-check("sigma does NOT separate the pair over t = -2 (E127 Add.3(p))",
+check("sigma does NOT separate the pair over t = -2 (E127)",
       sep["(-2,6)"], False)
 check("(0,0) is sigma-fixed and lies with the t=-2 pair",
       pc["(0,0)"]['comp'] == pc["(-2,6)"]['comp'], True)

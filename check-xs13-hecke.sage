@@ -1,4 +1,4 @@
-# check-xs13-hecke.sage --- E065 (E048 Phase 4) GATE, part 13.
+# check-xs13-hecke.sage --- E065: [BDM+19] on X_s(13).
 #
 # E079.  Where §6.4 of [BDM+19] says the correspondences come from.  The
 # published paper (Ann. of Math. 189 (2019); arXiv v1 does NOT say this) states

@@ -99,7 +99,6 @@ print("(4) WHAT IS AND IS NOT SETTLED");
 info("SETTLED: the ordering convention (Multiplicities and IntersectionMatrix sorted, component_indices internal), the contradiction that flagged it, and the ell = 3 pairing.");
 info("ASSUMED: that Magma's sort is STABLE.  It is not documented here; what is checked is that the stable reading is CONSISTENT (every internal multiplicity matches its image) at both primes, and that at ell = 2 it reproduces an identification obtained independently.  Two primes and one independent cross-check.");
 info("STILL OPEN: the base field at ell = 3.  That model is over O_K with K = Q(i), residue degree 2, not over Z_3, and the relation between h_p over K and h_3 over Q must be settled before Lambda_3 enters Gross's formula.  No such question at ell = 2, where E103's model is over Z_2 itself.");
-info("AND: the p-local Coleman-Gross term at p = 13, which is now the only part of b that has not been started.");
 
 print("========================================================================");
 print("E106 GATE: ", if(FAIL == 0, "GREEN", "*** RED ***"), "   (", FAIL, " failures)");

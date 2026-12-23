@@ -1,5 +1,5 @@
 r"""
-radic --- E048 Phase 2 (E057), second part: the ring
+radic --- E048 (E057): the ring
 R = Z_q[x, y, 1/r]/(Q) in the r-adic representation of Tuitman's Section 4.2.
 
 Source: J. Tuitman, *Counting points on curves using a map to P^1*,

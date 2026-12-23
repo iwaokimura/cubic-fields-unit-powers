@@ -1,4 +1,4 @@
-# check-phase4-cup.sage --- E065 (E048 Phase 4) GATE, part 1.
+# check-phase4-cup.sage --- E065: the cup product, part 1.
 #
 # The cup product on H^1_rig(X) and a symplectic basis: step (2) of
 # Balakrishnan-Dogra-Mueller-Tuitman-Vonk Algorithm 3.12, and the pairing that

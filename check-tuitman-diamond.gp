@@ -1,5 +1,5 @@
-\\ check-tuitman-diamond.gp --- E048 Phase 1, risk 2: does the C_4 model
-\\ satisfy Tuitman's hypotheses (the plan's "(diamond)")?
+\\ check-tuitman-diamond.gp --- E048: does the C_4 model
+\\ satisfy Tuitman's hypotheses (condition "(diamond)" below)?
 \\
 \\ THE HYPOTHESES, from the source (Tuitman I, arXiv:1402.6758v2, Section 2;
 \\ Math. Comp. 85 (2016), 961-981).  Read, not recalled.  With
@@ -23,9 +23,8 @@
 \\   Assumption 3.  A matrix W^inf in GL_{d_x}(Z_q[x,x^{-1}]) is known such that
 \\     the b_j^inf form an integral basis for Q_q(x,y) over Q_q[x^{-1}].
 \\
-\\ Assumption 3 is a computation (Phase 1's `auxpolys`), not a restriction on the
-\\ model, so it is not tested here.  What must be tested before any code is
-\\ written is Assumption 2 and, for each p, Assumption 1 via Remark 2.3.  Note
+\\ Assumption 3 is a computation (padic/auxpolys.py), not a restriction on the
+\\ model, so it is not tested here.  What must be tested is Assumption 2 and, for each p, Assumption 1 via Remark 2.3.  Note
 \\ that U also excludes the fibre over x = infinity, so the points over infinity
 \\ must be distinct mod p as well.
 \\
@@ -248,10 +247,10 @@ run() = {
   print("");
   printf("  (diamond) holds for: %s\n", Vec(res));
   print("");
-  print("=== 6. the primes Phase 0 Gate 2 actually used ===");
-  print("  E048 Gate 2 ran Sage's genus-2 Coleman integration at p = 11, 23, 29,");
-  print("  and its census had 21 usable primes below 200.  Those are the primes");
-  print("  Phase 3 gate (v) needs, so they are the ones that matter here.");
+  print("=== 6. the primes check-qc-phase0.sage used ===");
+  print("  check-qc-phase0.sage ran Sage's genus-2 Coleman integration at p = 11, 23, 29,");
+  print("  and its census had 21 usable primes below 200; they are the ones that");
+  print("  matter here.");
   foreach([11, 23, 29], p,
     my(a2, br, fib, inf);
     a2 = (g2 % p != 0);

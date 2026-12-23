@@ -1,10 +1,10 @@
-## check-e029-descent.sage --- E029 Phase 3: the S_3 descent C~_q -> C_q
+## check-e029-descent.sage --- E029 Step 3: the S_3 descent C~_q -> C_q
 ##
 ## E029, Step 3.  S_3 acts on T by permuting (e_1,e_2,e_3), the
 ## quotient is the adjoint quotient A^2_{A,B} (coefficients of X^3-BX^2+AX-1),
 ## and C_q = Phi_q^{-1}(D) is the image of C~_q = [q]^{-1}(D~).  The claim is
 ##       C~_q -> C_q  is of degree 6 with total ramification R = 12q,
-## whence Riemann-Hurwitz turns g(C~_q) = 3q^2-3q+1 (Phase 2) into
+## whence Riemann-Hurwitz turns g(C~_q) = 3q^2-3q+1 (Step 2) into
 ##       2(3q^2-3q+1) - 2 = 6(2 g(C_q) - 2) + 12q,   g(C_q) = (q-1)(q-2)/2.
 ##
 ## The hand proof of R = 12q:  a point of C~_q = D~ x_{T,[q]} T is a pair
@@ -30,7 +30,7 @@
 ## g(C_q) = (q-1)(q-2)/2, and 2g(C~_q)-2 = 6(2g(C_q)-2) + 12q holds exactly.
 
 import sys, time
-## --- E119 gate harness (added 2026-08-19; see E119) ---
+## --- E119 gate harness ---
 import sys as _sys
 FAIL = []
 def check(c, msg):
@@ -115,10 +115,10 @@ for q in range(2, 8):
     d = Res.degree(A)
     print("  %2d %38d %6d" % (q, d, q^2)); sys.stdout.flush()
     check(d == q^2, "E029(3): deg(C_%d -> A^1_b) = q^2 = %d" % (q, q^2))
-print("  deg(C~_q -> A^1_b) = 6 q^2 (Phase 2), so deg(C~_q -> C_q) = 6.")
+print("  deg(C~_q -> A^1_b) = 6 q^2 (Step 2), so deg(C~_q -> C_q) = 6.")
 
 print()
-print("=== summary of Phase 3 ===")
+print("=== summary of Step 3 ===")
 print("  The 12 points of D~ with nontrivial stabiliser each carry exactly q")
 print("  points of C~_q fixed by the same transposition, each with e = 2:")
 print("       R = 12 * q * (2-1) = 12q,")

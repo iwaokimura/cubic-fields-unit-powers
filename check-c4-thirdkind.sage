@@ -1,5 +1,5 @@
 r"""
-check-c4-thirdkind.sage --- E109 (Tier 1): the differential of the third kind
+check-c4-thirdkind.sage --- E109: the differential of the third kind
 with residue divisor kappa' = [sigma b] - [b], and the cost of integrating it.
 
 E108 left b = h_p(kappa', delta_11) - (5/2) log_13(2) + log_13(3) with the two
@@ -9,8 +9,8 @@ ell-adic terms computed and h_p unknown.  Coleman-Gross gives
 
 omega_{D_1} of the third kind with residue divisor D_1 and normalised so that
 its class lies in the unit root subspace W.  E094 5.4 named this "the
-newest component" and asked for a Tier 1 measurement before committing.  This
-script is that measurement.  It does NOT compute h_p.
+newest component".  This script measures what integrating it costs.
+It does NOT compute h_p.
 
 MODEL.  C_4 : Q = y^4 - 6(x-1)^2 y^2 + 27x(x^3-4) over Q, (x,y) = (t,w),
 b = (1,3), sigma b = (1,-3), x_11 = (-1/11, 15/11); sigma is y |-> -y.
@@ -181,7 +181,7 @@ def main():
     check(bad is not None and "(x - 1)" in bad,
           "form_in_E rejects omega_0 for the original r, and the rejection "
           "names the reason: a coefficient with denominator (x - 1).  Nothing "
-          "in Phases 1-4 can hold this form as it stands: %s" % bad)
+          "in the cohomology code can hold this form as it stands: %s" % bad)
 
     # ------------------------------------------------------------ group (3)
     print("(3) THE ESCAPE: r |-> (x-1) r")
@@ -300,13 +300,13 @@ def main():
              else "drops the solve residual to p^%s" % ctl, resid7))
 
     # ------------------------------------------------------------ group (6)
-    print("(6) WHAT REMAINS")
-    info("Tier 2 (E110): the Coleman-Gross normalisation.  omega_{kappa'} = "
+    print("(6) HOW b IS COMPLETED")
+    info("E110: the Coleman-Gross normalisation.  omega_{kappa'} = "
          "omega_0 + c_1 dx/Q_y + c_2 x dx/Q_y with (c_1, c_2) in Q_p^2 fixed "
          "by requiring the class to lie in W; E094 already has W as the graph "
-         "of tau over the phase-4 basis, and the class of omega_0 in "
+         "of tau over the phase4_basis() basis, and the class of omega_0 in "
          "H^1_dR(X) is read off from the 7 x 7 Phi computed here.")
-    info("Tier 3: int_{sigma x_11}^{x_11} omega_{kappa'} by Algorithm 3.7 on "
+    info("E111: int_{sigma x_11}^{x_11} omega_{kappa'} by Algorithm 3.7 on "
          "the 7 x 7 system, then h_p = that integral, then")
     info("    b = h_p(kappa', delta_11) - (5/2) log_13(2) + log_13(3).")
     info("What must be watched: the endpoints x_11 and sigma x_11 reduce to "

@@ -1,4 +1,4 @@
-\\ check-e029-lattice.gp --- E029 Phase 2, step (2d): the Kummer kernel.
+\\ check-e029-lattice.gp --- E029 Step 2(d): the Kummer kernel.
 \\
 \\ C~_q -> D~ is the (Z/q)^2-Kummer cover of E029 Step 2, obtained by
 \\ adjoining q-th roots of the coordinates e_1, e_2 of the torus

@@ -48,7 +48,7 @@
 \\ 2/3 of primes (all p = 2 mod 3, and a third of p = 1 mod 3), and a
 \\ Chebotarev-biased subset of primes would bias a Mestre-Nagao average.
 
-\\ --- E119 gate harness (added 2026-08-19; see E119) ---
+\\ --- E119 gate harness ---
 FAIL = 0;
 check(c, msg) = { if(!c, printf("   [FAIL] %s\n", msg); FAIL++); return(c); };
 \\ --- end gate harness ---

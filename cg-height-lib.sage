@@ -83,8 +83,7 @@ def c_from_padic_E2(E, p, N):
     on a curve it has never seen, and E120 turned E101 from a measurement into
     a confirmed prediction, so Theorem D does not pass through it.
 
-    Only ONE of those two curves genuinely lacks CM.  (An earlier version of
-    this docstring said both did; that was wrong.)
+    Only ONE of those two curves genuinely lacks CM.
       E_-  = 128a2, j = 10976 : no CM, and c is a nonzero 11-adic number.
       E_+  = 256a1, j =  8000 : CM by Z[sqrt(-2)], disc -8.  At p = 11, which
              splits there, padic_E2 returns exactly a1^2 + 4 a2, i.e. c = 0.

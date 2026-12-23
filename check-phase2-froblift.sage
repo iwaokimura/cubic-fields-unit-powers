@@ -1,4 +1,4 @@
-# check-phase2-froblift.sage --- E057 (E048 Phase 2) GATE, part 2.
+# check-phase2-froblift.sage --- E057: the Frobenius lift, part 2.
 #
 # The Frobenius lift of Theorem 2.6 in the r-adic representation of Section 4.2.
 # Every check here is an identity modulo p^N: no external data is needed, and

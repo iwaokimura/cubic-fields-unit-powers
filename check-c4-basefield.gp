@@ -93,8 +93,7 @@ info(Str("    h_3(kappa',delta_11) = -[ (horizontal)_3 - 1  ] log_13(3)"));
 
 print("(5) WHAT IS LEFT");
 info("HORIZONTAL: (sigma b - b) . (x_11 - sigma x_11) on each model.  Terms between points on DIFFERENT components vanish, so at ell = 2 only (b . sigma x_11) and (sigma b . x_11) survive -- equal by sigma-symmetry -- and at ell = 3 only (b . x_11) and (sigma b . sigma x_11).  Each is the order of contact of two sections, zero unless the two points have the same reduction on their common component.  One Magma call (point_reduction is already in the record) or one valuation computation settles all of them.");
-info("p-LOCAL: h_p(kappa', delta_11) at p = 13, the third-kind Coleman integral.  E080's basis and E091's machinery are the parts already built.  This is now the ONLY part of b that has not been started.");
-info("AND THEN: b, and rho becomes a known function on all twenty-one disks; E094's ingredient (iii) closes and (v) is E054's sieve.");
+info("p-LOCAL: h_p(kappa', delta_11) at p = 13, the third-kind Coleman integral, built on E080's basis and E091's machinery: check-c4-normalise.sage and check-c4-hp.sage.");
 
 print("========================================================================");
 print("E107 GATE: ", if(FAIL == 0, "GREEN", "*** RED ***"), "   (", FAIL, " failures)");

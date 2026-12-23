@@ -1,4 +1,4 @@
-# check-rho-tailbound.sage --- E120 Phase A: the tail of rho is empty of zeros.
+# check-rho-tailbound.sage --- E120: the tail of rho is empty of zeros.
 #
 # Run: sage check-rho-tailbound.sage     (E120_N, E120_E override N and e)
 #
@@ -39,13 +39,11 @@
 #       hence C + (n+1)/2 as a monotone minorant, and uses it to make the
 #       search for "the last n that can attain the content" FINITE and exact.
 #
-# WHAT IS NOT IN SCOPE.  The rank bound rank Jac(C_4)(Q) = 3 = g.  (An earlier
-# version of this comment said it rests on the finiteness of Sha[2^infty] and
-# that Theorem D stays [C(Sha)].  That has been false since E118: the upper bound
-# comes from a 2-Selmer group, which needs no Sha hypothesis, and since
-# 2026-10-28 check-selmer-local.gp certifies its class and unit groups.)  Nor
+# WHAT IS NOT IN SCOPE.  The rank bound rank Jac(C_4)(Q) = 3 = g.  (Its upper
+# bound comes from a 2-Selmer group, which needs no Sha hypothesis (E118), and
+# check-selmer-local.gp certifies its class and unit groups.)  Nor
 # does this gate decide the leftover disk ](0,0)[: E113 group (7b)'s evenness is
-# measured, not proved, and paper2 now uses E141's sigma-count (group (7c) of
+# measured, not proved, and paper2 uses E141's sigma-count (group (7c) of
 # check-c4-endgame.sage) instead.  What this gate does give the leftover disk is
 # the same tail bound as the others, so its Newton COUNT (2 zeros at c3+c2) is
 # certified, and that count is a premise of (7c).
@@ -172,7 +170,7 @@ def qf_eval(A, us, L):
 
 def main():
     t00 = time.time()
-    print("=== check-rho-tailbound.sage --- E120 Phase A: the tail of rho ===")
+    print("=== check-rho-tailbound.sage --- E120: the tail of rho ===")
     C = TuitmanCurve(Q1, name="C_4")
     H = Cohomology(C)
     g, n = ZZ(C.genus), 2*ZZ(C.genus)

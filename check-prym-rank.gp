@@ -5,7 +5,7 @@
 \\ C_4 -> E, and E039's verdict recorded that
 \\        rank_Q(P) <= rank_K(Jac X)
 \\ but that a genus-2 descent over a cubic field was "beyond PARI/GP and Sage".
-\\ It still is.  The one step that has to leave this machine is therefore
+\\ It still is.  The one step that cannot be done in PARI/GP or Sage is therefore
 \\ TwoSelmerGroup(Jac X / K); everything else -- the model, the scaling, the
 \\ factorisation, the 2-torsion -- is done here, and this script prints the exact
 \\ Magma block to evaluate, so that the remote step has visible provenance.
@@ -14,7 +14,7 @@
 \\   * rank_Q(P) >= 2 is what makes "classical Chabauty is unavailable at q = 4"
 \\     (E038, currently [P]) a theorem;
 \\   * rank_Q(Jac C_4) = 1 + rank_Q(P) = 3 = g is the standing hypothesis of
-\\     quadratic Chabauty (E043 Next Step (i)).
+\\     quadratic Chabauty (E043).
 \\
 \\ THE 2-TORSION, DERIVED HERE RATHER THAN ASKED FOR.  For y^2 = f(x) with f of
 \\ degree 6 and no repeated roots, J[2] is the group of even-cardinality subsets

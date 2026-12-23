@@ -9,8 +9,8 @@
 # a unique rational reconstruction at 13^8.  Since [BDMTV2023] Theorem 3.2 makes
 # every h_ell a rational multiple of log_p(ell), and since the premises the
 # prediction was built from cancel everything else, D is a combination of values
-# of h_2 -- so h_2 is NOT zero on C_4, and the assumption every equation of
-# Phase 5 rests on is false.  This gate asks the obvious next question: how many
+# of h_2 -- so h_2 is NOT zero on C_4, and the assumption every height
+# equation rested on is false.  This gate asks the obvious next question: how many
 # of the individual h_2(x) does the system pin down?
 #
 # THE ANSWER, DERIVED HERE BEFORE ANY CODE, IS TWO OF FOUR UNKNOWNS.  Write the

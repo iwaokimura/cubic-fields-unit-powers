@@ -35,7 +35,7 @@
 #   - the value of rho at every point where lambda vanishes, hence at all nine
 #     rational points;
 #   - the identity rho(x_i) = j_3(x_i) c_3 + j_2(x_i) c_2, which is the first
-#     end-to-end evaluation of the whole Phase 4-5 chain on a disk rather than
+#     end-to-end evaluation of the whole chain on a disk rather than
 #     at a point;
 #   - by E096(P3), everything after scaling epsilon.
 # What DOES: the zero set on a disk where lambda is not identically zero.  This
@@ -394,7 +394,7 @@ def main():
           "for the predicted v in Upsilon, for both epsilon and for every b "
           "tried -- found by evaluating the DISK SERIES at the point, not by "
           "the point computation that produced the constants.  This is the "
-          "first end-to-end evaluation of the whole Phase 4-5 chain on a disk")
+          "first end-to-end evaluation of the whole chain on a disk")
     info("roots of rho_b - v per disk, summed over the four elements of "
          "Upsilon; left block epsilon = 1/2 (E101), right block epsilon = 1:")
     info("   disk     " + "".join("%-9s" % lab for e in EPSES

@@ -1,5 +1,5 @@
 r"""
-coho --- E048 Phase 1, second half: bases of H^1_rig(U) and H^1_rig(X).
+coho --- E048: bases of H^1_rig(U) and H^1_rig(X).
 
 Source: J. Tuitman, *Counting points on curves using a map to P^1*,
 Math. Comp. 85 (2016), 961--981 (arXiv:1402.6758v2), Section 3.
@@ -630,7 +630,8 @@ class Cohomology(object):
         and saturation are what make the reductions and their precision
         certificates valid (see H1X_basis); an adapted basis need not be
         integral, and switching to it would invalidate E059's Propositions 3.7
-        and 3.8 bookkeeping.  Phase 4 applies S to finished results instead.
+        and 3.8 bookkeeping.  The quadratic Chabauty code applies S to
+        finished results instead.
         """
         T = self.holomorphic_classes(basis)
         g, n = T.nrows(), T.ncols()
@@ -648,7 +649,7 @@ class Cohomology(object):
             raise ArithmeticError("failed to extend to a basis")
         return S
 
-    # --------------------------- the cup product (E065 Phase 4, step 2)
+    # --------------------------- the cup product (E065)
 
     def candidate_places(self):
         """The only places where a differential of E can have a pole.
@@ -788,7 +789,7 @@ class Cohomology(object):
         """Write E-coordinate vectors in the H1X basis MODULO the image of d.
 
         Cohomologous is not equal: without the d-block the system has no
-        solution (E064 learned this the expensive way).
+        solution (E064).
         """
         basis, _ = self.H1X_basis()
         dM = self.d_matrix()

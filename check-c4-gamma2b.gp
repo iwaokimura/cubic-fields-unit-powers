@@ -122,8 +122,8 @@ check(Mod(24, 8) == 0 && Mod(24, 3) == 0, "so a semistable model of C_4 at 2 nee
 print("(5) WHAT IS SETTLED AND WHAT IS NOT");
 info("SETTLED [T(CAS)]: three tropical vertices at v_2(t) = 0, 1/2, 1; two residuals square, one the Artin-Schreier conic Z^2+T^2+T of genus 0; no vertex beyond v_2(t) = 1; e divisible by 24.");
 info("NOT SETTLED: Gamma_2 itself.  The tropicalisation undercounts at ell = 3 (group 3), so it cannot be promoted, and the two square residuals are precisely where the missing work is -- each needs the non-reduced toric fibre normalised, which is the wild Artin-Schreier step.");
-info("STATUS AGAINST THE PLAN: E094 allowed three sessions for Gamma_2; this is the second, and the stopping rule says that if the blow-ups have not converged by the third, the Magma option goes to the user.  On the evidence of group (4) -- e divisible by 24 against BDMTV's 3 -- it is worth saying now rather than later that hand computation here is a much larger job than the one they describe.");
-info("WHAT SESSION 3 SHOULD DO: not more blow-ups.  Either (a) the bielliptic calibration of E096, which settles epsilon and would be the first end-to-end test of the port, or (b) accept E092's split as [P], carry it, and run the quadratic Chabauty assembly -- the zero set is epsilon-free by E096 (P3), and the split only affects Upsilon through ONE of its four elements.");
+info("On the evidence of group (4) -- e divisible by 24 against BDMTV's 3 -- hand computation here is a much larger job than the one they describe.");
+info("ALTERNATIVES to more blow-ups: (a) the bielliptic calibration of E096, which settles epsilon and is an end-to-end test of the port, or (b) accept E092's split as [P], carry it, and run the quadratic Chabauty assembly -- the zero set is epsilon-free by E096 (P3), and the split only affects Upsilon through ONE of its four elements.");
 
 print("========================================================================");
 print("E097 GATE: ", if(FAIL == 0, "GREEN", "*** RED ***"), "   (", FAIL, " failures)");

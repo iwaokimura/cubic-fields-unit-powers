@@ -1,8 +1,8 @@
 # check-c4-ell2.sage --- E085: what can and cannot be settled at ell = 2, and an
 # independent confirmation of E083 at ell = 3.
 #
-# E084 left one piece of mathematics in the plan: the local height h_2.  Three
-# routes were on the table -- (1) a stable model by hand, (2) MCLF, (3) carry
+# E084 left one piece of mathematics open: the local height h_2.  Three
+# routes were possible -- (1) a stable model by hand, (2) MCLF, (3) carry
 # h_2 as unknowns, measuring first how many unknowns that is.  This gate runs
 # (3) and then (2), and reports honestly on both.
 #

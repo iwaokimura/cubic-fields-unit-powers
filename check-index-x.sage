@@ -1,8 +1,8 @@
-# check-index-x.sage --- E049: the index of X/K, and what it does to E047(ii).
+# check-index-x.sage --- E049: the index of X/K, and what it does to a sharper descent.
 #
-# THE QUESTION.  E047 Next Step (ii) proposes to make rank P(Q) <= 2
-# unconditional by a sharper descent on Jac X / K than E044(d).  Before paying
-# for that, decide whether such a descent can possibly help.
+# THE QUESTION.  A sharper descent on Jac X / K than E044(d) might make
+# rank P(Q) <= 2 unconditional.  This script decides whether such a descent
+# can possibly help.
 #
 # THE ARITHMETIC.  E044(d),(e) give dim Sel^2(Jac X/K) = 5 and
 # dim Jac X(K)[2] = 2, so from 0 -> J(K)/2J(K) -> Sel^2 -> Sha[2] -> 0,
@@ -18,7 +18,7 @@
 #   (B)  rank_K = 2, dim Sha[2] = 1   -- a second descent would prove
 #                                        rank_K = 2 and hence rank_Q P = 2.
 #
-# So E047(ii) is worth paying for only in case (B), i.e. only if dim Sha[2] is
+# So a sharper descent can help only in case (B), i.e. only if dim Sha[2] is
 # ODD.  By Tate's theorem, quoted in the introduction of Poonen-Stoll (Ann. of
 # Math. 150 (1999), 1109--, p.1110), the Cassels-Tate pairing on Sha is
 # ALTERNATING as soon as the polarization arises from a k-rational divisor --
@@ -42,7 +42,7 @@
 #   3. Exhibits a K-rational point of X and verifies y^2 - S(x) = 0 EXACTLY in
 #      K (no p-adics, no floating point).  Also records that the points at
 #      infinity are NOT K-rational, so the point found is genuinely affine.
-#   4. Prints the consequence for E047 Next Step (ii).
+#   4. Prints the consequence for a sharper descent over K.
 #
 # WHAT THIS SCRIPT DOES NOT ESTABLISH.  Section 4's conclusion is NOT [T].  It
 # rests on (i) the finiteness of Sha (weakenable to: Sha has 2-corank 0), which
@@ -203,7 +203,7 @@ say()
 
 # ================================================ 4. the consequence
 
-say("=== 4. consequence for E047 Next Step (ii) ===")
+say("=== 4. consequence for a sharper descent over K ===")
 say()
 say("  Tate (quoted in Poonen-Stoll, p.1110): a polarization arising from a")
 say("  k-rational divisor induces an ALTERNATING Cassels-Tate pairing on Sha;")
@@ -220,8 +220,8 @@ say("      dim Sha[2] even,  rank_K >= 2  (E046(b))")
 say("      ==>  rank_K = 3  and  Sha(Jac X/K)[2] = 0.")
 say()
 say("  So case (B) is excluded: the E044(g) bound rank_K <= 3 is SHARP, and no")
-say("  refinement of descent over K can lower it.  E047 Next Step (ii) is not")
-say("  expensive, it is IMPOSSIBLE.")
+say("  refinement of descent over K can lower it.  A sharper descent over K")
+say("  cannot prove rank_K = 2.")
 say()
 say("  What remains.  rank_K = rank_Q P + c_P with c_P the rank of the")
 say("  rho-isotypic part, so rank_Q P + c_P = 3 with rank_Q P >= 2:")
@@ -239,7 +239,7 @@ if fails == 0:
     say("  [T(CAS)] X(K) is non-empty: (x,y) = (w^2/2, (w^2-w)/36) exactly.")
     say("  [C(Sha finite), CAS] rank_K Jac X = 3 and Sha(Jac X/K)[2] = 0.")
     say("           NOT [T]: see the header.  Unconditionally only 2 <= rank_K <= 3.")
-    say("  ==> E047 Next Step (ii) is impossible; the isotypic route is the only")
+    say("  ==> a sharper descent over K cannot help; the isotypic route is the only")
     say("      way to make rank_Q P <= 2 unconditional.")
     say("  [GAP] E049(j): the Selmer convention was calibrated over Q, used over K.")
 else:

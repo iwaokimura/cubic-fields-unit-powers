@@ -39,7 +39,7 @@
 
 default(realprecision, 200);
 
-\\ --- E119 gate harness (added 2026-08-19; see E119) ---
+\\ --- E119 gate harness ---
 FAIL = 0;
 check(c, msg) = { if(!c, printf("   [FAIL] %s\n", msg); FAIL++); return(c); };
 \\ --- end gate harness ---
@@ -132,9 +132,8 @@ foreach([3,5,7,11,13], q,
   print("   q=",q,"   top-degree form = ",top);
   \\ this check used to sit OUTSIDE the foreach (the loop closed on the line
   \\ above), where q reverts to a symbol: A^(2*q) then throws "irrational
-  \\ exponent", the statement aborted, and the gate never counted it.  Found
-  \\ in the 2026-08-22 full verification run (E124); the printed forms had
-  \\ been correct all along, but unasserted.
+  \\ exponent", the statement aborted, and the gate never counted it.  The
+  \\ printed forms had been correct all along, but unasserted.
   check(top == A^(2*q), Str("E022(b): the top-degree form of C_q is A^{2q}, q=", q)));
 print("  NOTE the q=3 entry: C_3 is an irreducible degree-6 curve whose top form is");
 print("  also A^6, so the Thue equation of lem:towernocube does NOT come from the");

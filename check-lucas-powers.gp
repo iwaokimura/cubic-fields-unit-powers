@@ -15,7 +15,7 @@
 \\     modular (Bennett-Skinner recipe for A x^n + B y^n = C z^2, level lowering)
 \\     + Thue equations for small p, and the trick of using the modular side to
 \\     force the variables LARGE so the log-forms bound becomes usable.
-\\   * The generalisation the question asks for is published: Silliman-Vogt,
+\\   * A generalisation of the method is published: Silliman-Vogt,
 \\     "Powers in Lucas sequences via Galois representations" (arXiv:1307.5078)
 \\     -- "a systematic approach towards the problem of determining all perfect
 \\     powers in any particular Lucas sequence".  In their notation
@@ -263,7 +263,7 @@ section6(L, F) =
   print("      to a single term, U_q = +- A^{(q-1)/2} z^p, and A = 1 when r, s");
   print("      are coprime.  Our (r,s) = (4,-1) is coprime, so for our sequence");
   print("      the product problem reduces to U_q = z^p -- which is exactly the");
-  print("      sub-project E052(c) identified.  The dependency is one-way.");
+  print("      question E052(c) identified.  The dependency is one-way.");
   print("");
   return(bad);
 };
@@ -284,12 +284,11 @@ run() =
   printf("  failures: %d\n", nfail);
   print("  [T(CAS)] the only perfect power among f_n, l_n for 1 <= n <= 300 is");
   print("  f_2 = 4; for the exponent 2 this is a theorem (E032(b), Ljunggren).");
-  print("  [T] The generalisation asked about EXISTS (Silliman-Vogt), our");
+  print("  [T] The generalisation EXISTS (Silliman-Vogt), our");
   print("  sequence is inside its framework as (b,c) = (4,-1), and no published");
   print("  worked example covers it.  Their general bound for us is ~10^400, so");
-  print("  a determination would mean running their Section 5 sieve: real work,");
-  print("  not a citation.");
-  print("  [T] But it would answer a question this project does not have.  The");
+  print("  a determination would require running their Section 5 sieve.");
+  print("  [T] But it would not address the open gaps here.  The");
   print("  kappa/s gaps of E033/E034 are square-part inequalities, a species no");
   print("  perfect-power method addresses.  E032(c) said so; BMS II read in the");
   print("  original does not change it.");

@@ -1,5 +1,5 @@
 r"""
-froblift --- E048 Phase 2 (E057): the Frobenius lift of Theorem 2.6.
+froblift --- E048 (E057): the Frobenius lift of Theorem 2.6.
 
 Source: J. Tuitman, *Counting points on curves using a map to P^1*,
 Math. Comp. 85 (2016), 961--981 (arXiv:1402.6758v2).
@@ -26,8 +26,8 @@ sigma would act is marked in the code.
 PRECISION.  Tuitman halves the work by computing alpha_i, beta_i modulo
 p^{2^{i+1}}.  This implementation runs every iteration at the full working
 precision N and simply performs ceil(log2(N)) + 1 of them; that is correct (the
-recursion converges p-adically) and slower, and it is the "make it work first"
-choice recorded in E057 Section 3.4.  The convergence is
+recursion converges p-adically) and slower, a deliberate choice of simplicity
+over speed (E057 Section 3.4).  The convergence is
 verified, not assumed: the gate checks the two defining identities to the full
 working precision.
 """

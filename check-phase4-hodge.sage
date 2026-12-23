@@ -1,4 +1,8 @@
-# check-phase4-hodge.sage --- E065 (E048 Phase 4) GATE, part 3.
+# check-phase4-hodge.sage --- E065: Hodge filtration, step (i), part 3.
+#
+# NB: the numbers of [BDM+19] in this file, and every formula called "printed",
+# are those of arXiv:1711.05846v1; where this file finds such a formula wrong,
+# the published version (Ann. of Math. 189 (2019)) corrects it.
 #
 # Step (i) of the Hodge filtration algorithm, Balakrishnan-Dogra-Mueller-
 # Tuitman-Vonk (2019) §4.5: the differentials of the third kind extending the
@@ -146,8 +150,8 @@ def one(label, Qxy, sx, sy, expect_d=None):
     #     and expanding the definition gives
     #                 Res_P (dOmega^T Z Omega - Omega^T(Z-Z^T)omega)
     #                       = sum_ij Z_ij R^P_ij .
-    #     Summing over P gives sum_ij Z_ij M_ij = Tr(Z^T M), which VANISHES for
-    #     Tr(Z^T M), and that vanishes precisely by condition (c) of §4.1: the
+    #     Summing over P gives sum_ij Z_ij M_ij = Tr(Z^T M), and that VANISHES
+    #     precisely by condition (c) of §4.1: the
     #     class Z dies under the cup product.  So the ONE dependency the residue
     #     theorem imposes among the d conditions is supplied by the class -- not
     #     by anything about the curve -- and d - 1 independent conditions remain

@@ -19,7 +19,7 @@
 ## print is flushed, because a SIGKILL otherwise loses the earlier output (E021).
 
 import sys
-## --- E119 gate harness (added 2026-08-19; see E119) ---
+## --- E119 gate harness ---
 import sys as _sys
 FAIL = []
 def check(c, msg):

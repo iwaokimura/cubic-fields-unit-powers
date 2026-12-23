@@ -1,4 +1,4 @@
-# check-phase4-frobtriv.sage --- E065 (E048 Phase 4) GATE, part 8.
+# check-phase4-frobtriv.sage --- E065: the Frobenius-equivariant trivialisation, part 8.
 #
 # E073.  Equations (23) and (24) of [BDM+19] §5.2: the Frobenius-equivariant
 # trivialisation s^phi(b,x) itself, which is what Lemma 5.4 consumes.  E072
@@ -11,8 +11,8 @@
 #         of the connection d + Lambda of (17).
 #
 # THE TEICHMULLER POINT COSTS NOTHING.  §5.2 says "let x_0 be the unique
-# Teichmuller point in ]x[" and the plan budgeted a Newton iteration on the
-# fixed points of phi for it.  None is needed: Tuitman's lift has phi^*x = x^p
+# Teichmuller point in ]x[", which suggests a Newton iteration on the
+# fixed points of phi.  None is needed: Tuitman's lift has phi^*x = x^p
 # and phi^*y = beta with Q^sigma(x^p,beta) = 0, so in a good disk whose residue
 # point is F_p-rational the fixed point is (Teichmuller lift of x, Hensel root
 # of Q above it) -- proved in padic/points.teichmuller_point, and CHECKED here

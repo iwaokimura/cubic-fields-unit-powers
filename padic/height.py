@@ -1,5 +1,5 @@
 r"""
-height --- E048 Phase 4, step (7): the local p-adic height itself, i.e.
+height --- E048, step (7): the local p-adic height itself, i.e.
 Lemma 5.5 of the published version (= Lemma 5.4 of arXiv v1) of
 
   J. S. Balakrishnan, N. Dogra, J. S. Mueller, J. Tuitman, J. Vonk,
@@ -106,8 +106,8 @@ Omega^T Z s_2 Omega before step (iii), arXiv v1 does not, and the correction is
 right.  It was derived here before that code was consulted again.  The
 published version already has it: its §4.5 step (iii) and the proof of
 Theorem 4.11 use g_x + gamma_Fil - b_Fil^T N^T Omega_x - Omega_x^T Z N N^T
-Omega_x, with N N^T the projection s_2 onto Fil^0 V_dR.  (Corrected
-2026-11-04: earlier releases said "the paper" gets this wrong; only arXiv v1
+Omega_x, with N N^T the projection s_2 onto Fil^0 V_dR.  (Earlier
+releases said "the paper" gets this wrong; only arXiv v1
 does.)
 """
 

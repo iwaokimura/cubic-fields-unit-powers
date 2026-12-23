@@ -1,6 +1,6 @@
 ## check-c4-ellchab.sage --- E041: is elliptic curve Chabauty available at q = 4?
 ##
-## THE QUESTION.  E040 Next Step (ii).  Bruin's elliptic curve Chabauty applied
+## THE QUESTION.  Bruin's elliptic curve Chabauty applied
 ## over K = Q(2^(1/3)) -- the field E039 showed to be INTRINSIC to (C_4, iota) --
 ## needs
 ##        rank E(K) < [K:Q] = 3 ,
@@ -37,7 +37,7 @@
 ##
 ## ####################################################################
 ## THE PARAGRAPH ABOVE IS ITSELF WRONG, AND SO IS THE "rank <= 4" BEFORE IT.
-## Corrected in E042 (check-c4-2desc.gp), 2026-08-13.
+## Corrected in E042 (check-c4-2desc.gp).
 ## The two functions return DIFFERENT quantities:
 ##      simon_two_descent(...) -> (rank lower bound, dim_F2 Sel^2(E/K))
 ##      rank_bounds(...)       -> (rank lower bound, dim_F2 Sel^2 - dim E(K)[2])

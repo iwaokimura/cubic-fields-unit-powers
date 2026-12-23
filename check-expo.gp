@@ -30,15 +30,15 @@
 \\           n(b) = log(eta_b)/log(eta_0) <= log(eta_b)/log(rho) .
 \\     This section checks the bound against the known n, and checks that it is
 \\     ATTAINED, exactly, at the sporadic b = 3 (where eta_0 = rho and n = 13).
-\\     Reference (confirmed via the zbMATH Open API, Commandment III):
+\\     Reference:
 \\     C. J. Smyth, On the product of the conjugates outside the unit circle of an
 \\     algebraic integer, Bull. London Math. Soc. 3 (1971), 169-175,
-\\     DOI 10.1112/blms/3.2.169, Zbl 3372120.
+\\     DOI 10.1112/blms/3.2.169, Zbl 0235.12003.
 \\
 \\ Usage:  gp -q check-expo.gp        (a few seconds)
 
 default(realprecision, 80);
-\\ --- E119 gate harness (added 2026-08-19; see E119) ---
+\\ --- E119 gate harness ---
 FAIL = 0;
 check(c, msg) = { if(!c, printf("   [FAIL] %s\n", msg); FAIL++); return(c); };
 \\ --- end gate harness ---

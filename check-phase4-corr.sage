@@ -1,4 +1,8 @@
-# check-phase4-corr.sage --- E065 (E048 Phase 4) GATE, part 2.
+# check-phase4-corr.sage --- E065: the correspondence, part 2.
+#
+# NB: the numbers of [BDM+19] in this file, and every formula called "printed",
+# are those of arXiv:1711.05846v1; where this file finds such a formula wrong,
+# the published version (Ann. of Math. 189 (2019)) corrects it.
 #
 # Steps (4) and (5) of Balakrishnan-Dogra-Mueller-Tuitman-Vonk Algorithm 3.12:
 # the correspondence Z in Ker(NS(J) -> NS(X)), and the splitting of the Hodge

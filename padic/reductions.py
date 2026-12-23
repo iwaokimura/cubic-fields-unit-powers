@@ -1,5 +1,5 @@
 r"""
-reductions --- E048 Phase 2 (E057), first part: the pole-order
+reductions --- E048 (E057): the pole-order
 reduction at the points over x = infinity, and the residue criterion there.
 
 Source: J. Tuitman, *Counting points on curves using a map to P^1*,
@@ -249,7 +249,7 @@ class FiniteReductionPadic(object):
     downwards to 1 leaves an element supported in j <= 1, i.e. an element of
     E_0 = {(sum_i u_i(x) y^i) dx/r}.
 
-    THIS IS WHERE PRECISION IS LOST (the plan's risk 3).  The system is solved
+    THIS IS WHERE PRECISION IS LOST.  The system is solved
     over Q_p and det(M - l r' I) mod r need not be a p-adic unit; Proposition
     3.7 bounds the loss by p^{floor(log_p(l e))}.  The observed loss is recorded
     and compared with that bound rather than assumed to be within it.
@@ -384,7 +384,7 @@ class FiniteReductionPadic(object):
             # is not a unit, v is known to absolute precision prec < N and the
             # remainder is noise of valuation >= prec.  Anything of valuation
             # BELOW prec is a genuine error, not a precision effect, so that is
-            # what is tested.  (This distinction is the whole of risk 3: a
+            # what is tested.  (This distinction is essential: a
             # tolerance of "small" would hide bugs, a demand of "exactly zero"
             # would reject correct arithmetic.)
             for cc in rem.list():

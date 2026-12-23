@@ -3,7 +3,7 @@
 #
 # Run: sage check-c4-b11.sage        (E094_N, E094_E override N and e)
 #
-# WHERE PHASE 5 STANDS (E093).  Of the four unknowns in the height form B,
+# WHERE THE HEIGHT SYSTEM STANDS (E093).  Of the four unknowns in the height form B,
 # three are settled: a = H_1 = hhat_P(kappa') in closed form, and the local
 # heights c_3 = -(m_2/4) log_13(3), c_2 = (m_2/8) log_13(2).  What is left is
 # ONE equation in TWO unknowns,
@@ -64,7 +64,7 @@
 # do to H_2.  Nothing in this project tests nu; it is inherited, and it is the
 # one place where a silent error in E094 would survive into E096.
 #
-# THE OUTPUT.  Phase 5's accounting in the unit root splitting: c_3, c_2 (both
+# THE OUTPUT.  E093's accounting in the unit root splitting: c_3, c_2 (both
 # splitting-invariant), H_1^U, B_11^U, H_2^U.
 
 import sys, os, time
@@ -431,7 +431,7 @@ def main():
     info("valuations: H_1^U = %s, H_2^U = %s, ratio = %s"
          % (vz(H1U, EE), vz(H2U, EE), vz(rat, EE)))
     check(True,
-          "Phase 5's four unknowns in the unit root splitting: a = H_1^U and "
+          "the height system's four unknowns in the unit root splitting: a = H_1^U and "
           "c = H_2^U are now numbers, B_11 is imported, and b = "
           "<kappa', delta_11>_P is (B5) and appears in no equation")
 

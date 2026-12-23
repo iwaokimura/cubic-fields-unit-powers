@@ -1,4 +1,4 @@
-# check-phase3-coleman.sage --- E060 (E048 Phase 3) GATE, part 2.
+# check-phase3-coleman.sage --- E060: Coleman integrals between good points, part 2.
 #
 # Coleman integrals between good points, Balakrishnan-Tuitman Algorithm 3.7,
 # using the functions f_i of Definition 2.17 that E059's reduction now returns.

@@ -10,7 +10,7 @@
 \\
 \\ Two ranges of b:  paper1 / Umemoto's observation  "b < -1 or b > 2"  (inrange), and
 \\ paper2  "b != 0, 1"  (okb), which adds b = -1 and b = 2.
-\\ Found in the first Tier 1 run (2026-10-18): K_{-1} = K_5, eta_5 = eta_{-1}^4.
+\\ Found by this script: K_{-1} = K_5, eta_5 = eta_{-1}^4.
 \\ So the map is NOT injective on paper2's range; the question is for paper1's range.
 \\
 \\ Sections
@@ -102,7 +102,7 @@ sec2() = {
 };
 
 \\ eta_0 for b with known n = n(b): the root r of X^n = eta_b in K_b with real embedding > 0.
-\\ Chosen EXACTLY (2026-10-28; it used to be a floating-point evaluation at the real
+\\ Chosen EXACTLY (not by a floating-point evaluation at the real
 \\ root): a unit u of the complex cubic field K_b has N(u) = u |sigma(u)|^2, so the
 \\ real embedding of u has the sign of N(u) = +-1.  So the positive root is the one of
 \\ norm +1, and then u^n = eta_b > 1 forces u > 1.

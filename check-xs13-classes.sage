@@ -1,4 +1,4 @@
-# check-xs13-classes.sage --- E065 (E048 Phase 4) GATE, part 14.
+# check-xs13-classes.sage --- E065: [BDM+19] on X_s(13).
 #
 # E078.  The three elements of K printed in §6.4.1 of the PUBLISHED [BDM+19].
 # They are the last published numbers the port has not met, and they are the
@@ -253,8 +253,8 @@ def to_K(c):
 
     RATIONAL RECONSTRUCTION, and only over the CERTIFIED digits.  The
     floating-point p-adics carry N digits of which N - cert are noise; feeding
-    all N to the reconstruction is what made the first run of this gate report
-    twelve-digit integers.  The reconstruction is what tests (P1): nothing
+    all N to the reconstruction produces spurious twelve-digit integers.
+    The reconstruction is what tests (P1): nothing
     forces a ratio of two 17-adic vectors to be rational, and these are.
     """
     r = ZZ(c.residue(RECPREC)) % MODULUS if hasattr(c, "residue") \

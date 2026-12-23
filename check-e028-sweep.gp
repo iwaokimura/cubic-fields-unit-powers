@@ -3,8 +3,8 @@
 \\ GRH-free determination of n(b) on |b| <= BT.
 \\
 \\ WHAT WAS MISSING.  E026(c) determined n(b) on |b| <= 10^12 "provided the
-\\ remaining q <= 201 permitted by (b) are also swept.  That sweep is E028."  It
-\\ was never run; E119's tag audit made the omission explicit.  This script runs it.
+\\ remaining q <= 201 permitted by (b) are also swept.  That sweep is E028."
+\\ This script runs that sweep.
 \\
 \\ THE STATEMENT.  eta_b = e^q for a unit e > 1  <=>  q | n(b), where
 \\ eta_b = eta_0^{n(b)}.  Smyth's bound (E026(b), [T, cites Smyth]) gives
@@ -21,10 +21,9 @@
 \\ lem:etasize gives eta_b < P+1 = 3b^2+3b+4, so for a target |b| <= BT with
 \\ BT >= 4 we get eta_b < 3 BT^2 + 3 BT + 4 <= 4 BT^2 -- for EVERY such b, with no
 \\ caveat.
-\\ Corrected 2026-08-20: this line used to chain P+1 <= 4 b^2, with the caveat
-\\ that it is valid for b >= 4 or b <= -1.  That per-b inequality is FALSE at
-\\ b = 2 and at b = 3; the range form above is what the sweep actually uses, and
-\\ it needs no caveat.  See E028, Addendum.
+\\ Note: the per-b inequality P+1 <= 4 b^2 (valid for b >= 4 or b <= -1) is FALSE
+\\ at b = 2 and at b = 3; the range form above is what the sweep actually uses,
+\\ and it needs no caveat.
 \\ With e = eta_b^{1/q} this gives e < E+1, E := floor((4 BT^2)^{1/q}), so
 \\        |A| <= 2 sqrt(E+1) + 1 <= AMAX ,       -2 <= B <= E + 3 .
 \\ Both bounds are computed with sqrtnint, i.e. exactly; no floating point anywhere.
@@ -321,7 +320,7 @@ consistent(tab, label) =
   return(bad);
 }
 
-\\ ==================================================================== tiers
+\\ =================================================================== stages
 \\ the number of (A,B) pairs the direct engine would test; the engine is used
 \\ only where this is below BUDGET, which is what makes the overlap band the
 \\ band it is rather than a number chosen by hand.
@@ -333,7 +332,7 @@ tier1() =
   my(EXPECT = [[4, [-75,-3,5,96]], [6, [9]], [8, [-3]], [9, []], [12, []], [16, []]],
      bad = 0, q, want, gotS, gotD, box);
   print("");
-  print("### Tier 1: reproduce E026(c)'s table, q = 4,6,8,9,12,16 at |b| <= 10^12 ###");
+  print("### Stage 1: reproduce E026(c)'s table, q = 4,6,8,9,12,16 at |b| <= 10^12 ###");
   for(i = 1, #EXPECT,
     q = EXPECT[i][1]; want = Set(EXPECT[i][2]); box = boxsize(q, 10^12);
     gotS = sieve_search(q, 10^12, PLIST)[1];
@@ -342,25 +341,25 @@ tier1() =
            q, gotS, if(box <= BUDGET, gotD, "[box too big]"), want, box);
     if(gotS != want || gotD != want, bad++));
   check(bad == 0,
-        "E028 Tier 1: both engines reproduce E026(c)'s calibration table exactly");
+        "E028 Stage 1: both engines reproduce E026(c)'s calibration table exactly");
   return(bad);
 }
 
 tier2(Q12) =
 {
   my(r12, t12, ns, g);
-  r12 = sweep(10^12, 2, Q12 + 8, 10, 7, "Tier 2");
-  t12 = assemble(r12, 10^12, "Tier 2");
-  consistent(t12, "Tier 2");
+  r12 = sweep(10^12, 2, Q12 + 8, 10, 7, "Stage 2");
+  t12 = assemble(r12, 10^12, "Stage 2");
+  consistent(t12, "Stage 2");
   ns = Set(vector(#t12, i, t12[i][2]));
   printf("\n  exponents n(b) > 1 occurring for |b| <= 10^12 : %s\n", ns);
   check(ns == Set([2,4,6,8,13]),
-        "E028 Tier 2: n(b) in {1,2,4,6,8,13} on |b| <= 10^12 -- E026(c)'s bracketed statement, now unconditional and GRH-free");
+        "E028 Stage 2: n(b) in {1,2,4,6,8,13} on |b| <= 10^12 -- E026(c)'s bracketed statement, now unconditional and GRH-free");
   g = List();
   for(i = 1, #t12, if(t12[i][2] != 2, listput(g, [t12[i][1], t12[i][2]])));
   printf("  the b with n(b) > 2 : %s\n", Vec(g));
   check(Set(Vec(g)) == Set([[5,4],[96,4],[-75,4],[9,6],[-3,8],[3,13]]),
-        "E028 Tier 2: n(b) > 2 exactly at b = 5,96,-75 (n=4), 9 (n=6), -3 (n=8), 3 (n=13)");
+        "E028 Stage 2: n(b) > 2 exactly at b = 5,96,-75 (n=4), 9 (n=6), -3 (n=8), 3 (n=13)");
   return(t12);
 }
 
@@ -369,15 +368,15 @@ tier3(Q30) =
   my(r30, t30, ns);
   \\ q = 2 and q = 3 are NOT swept here -- their A-ranges are 5.7e15 and 5.0e10 --
   \\ and come from Thm iff (Pell) and Thm cubelocus, exactly as E026(c) says.
-  r30 = sweep(10^30, 4, Q30 + 8, 20, 15, "Tier 3");
-  t30 = assemble(r30, 10^30, "Tier 3");
-  consistent(t30, "Tier 3");
+  r30 = sweep(10^30, 4, Q30 + 8, 20, 15, "Stage 3");
+  t30 = assemble(r30, 10^30, "Stage 3");
+  consistent(t30, "Stage 3");
   ns = Set(vector(#t30, i, t30[i][2]));
   printf("\n  exponents q >= 4 dividing some n(b), |b| <= 10^30 : %s\n", ns);
   check(ns == Set([4,6,8,13]),
-        "E028 Tier 3: no q >= 4 other than 4,6,8,13 divides n(b) for any b with |b| <= 10^30 -- eighteen orders of magnitude beyond Tier 2");
+        "E028 Stage 3: no q >= 4 other than 4,6,8,13 divides n(b) for any b with |b| <= 10^30 -- eighteen orders of magnitude beyond Stage 2");
   check(Set(vector(#t30, i, t30[i][1])) == Set([-75,-3,3,5,9,96]),
-        "E028 Tier 3: and the b realising them are exactly -75,-3,3,5,9,96");
+        "E028 Stage 3: and the b realising them are exactly -75,-3,3,5,9,96");
   return(t30);
 }
 
@@ -386,8 +385,8 @@ run() =
 {
   my(Q12, Q30);
   print("### E028: the complete sweep of q up to the Smyth bound ###");
-  print("    E026(c) determined n(b) on |b| <= 10^12 modulo this sweep, and E119");
-  print("    recorded that it had never been run.  It is run here.");
+  print("    E026(c) determined n(b) on |b| <= 10^12 modulo this sweep, which is");
+  print("    run here.");
   print("");
   check(NUM^3 - NUM*DEN^2 - DEN^3 < 0,
         Str("E028: ", NUM, "/", DEN, " < rho, certified by the sign of x^3-x-1"));
@@ -404,14 +403,14 @@ run() =
   \\ first is right; the second is a slip.  log(4*10^60)/log(rho) = 496.24..., so
   \\ the bound is 496, and 492 would have left q = 493..496 unswept.  Nothing
   \\ computed before depended on the number -- it had never been used -- but the
-  \\ sweep below does, so it is corrected here and in E026(b).
+  \\ sweep below does, so it is corrected here.
   check(Q12 == 201 && Q30 == 496,
         Str("E028: the Smyth bounds are 201 and 496 (E026(b) quotes 492 for the ",
             "second; log(4*10^60)/log(rho) = 496.24..., so 492 is a slip and is ",
             "corrected here)"));
   info("QMAX is exact: no logarithm enters the bound, only the certified");
   info("rational rho_- and integer comparisons.  Each sweep is run to QMAX+8 in");
-  info("any case, so Tier 3 reaches q = 504, well past either 492 or 496.");
+  info("any case, so Stage 3 reaches q = 504, well past either 492 or 496.");
   tier1();
   tier2(Q12);
   tier3(Q30);

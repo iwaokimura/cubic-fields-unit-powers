@@ -402,7 +402,7 @@ sectionB(G, g) =
          apply(x -> precision(x*1., 4), My), apply(x -> precision(x*1., 4), Mt), lam, A0, precision(c1*1., 6));
   check(A0*rho >= lam && lam >= 1 && c1 > 0,
         "for every integral point with |A| >= A0: it lies on a branch and |delta| <= c1/|A|");
-  \\ [E] cross-check against the floating-point delta*A of the scratch run
+  \\ [E] cross-check against a floating-point estimate of delta*A
   check(c1 > 0.56, "[E] c1 exceeds the observed limit |delta*A| -> 0.5577");
   print("");
   return([A0, c1, rho, c, eps, out, vecmax(vector(4, i, abs(c[i]) + out[i][2]))]);

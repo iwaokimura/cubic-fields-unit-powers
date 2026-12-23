@@ -12,7 +12,7 @@
 \\ |mu|^2 = 1/lam, psi = arg mu in (0, pi), beta = mu/conj(mu), theta' = |arg beta|
 \\ in (0, pi), cos theta' = Re beta = lam (T - lam)^2 / 2 - 1.  theta = 3 theta'/pi.
 \\
-\\ The chain (written out in paper 2, Section 10; research log E139):
+\\ The chain (written out in paper 2, Section 10; E139):
 \\  (A) eta_b^m of h-type  <=>  1 - 2cos(2m psi) = RHS(Lam, cos m psi),  Lam = lam^m  [identity, checked here].
 \\  (B) m >= 31: |RHS| <= 7 Lam^(-1/2), hence dist(2m psi, +-pi/3 + 2piZ) <= 4.3 lam^(-m/2),
 \\      hence |j pi - 3m theta'| <= 13 lam^(-m/2) for an odd j with 1 <= j <= 3m.
@@ -45,7 +45,7 @@ if(type(B0) != "t_INT", B0 = 163000);       \\ region II starts here; (F) covers
 if(type(MCAP) != "t_INT", MCAP = 630000);
 if(type(M1) != "t_INT", M1 = 1310000);      \\ E140: exponent cap for b = -1 (lam = 3.10..)
 if(type(BSCAN) != "t_INT", BSCAN = B0);
-if(type(M0) != "t_INT", M0 = 6082138);      \\ E152: exponent cap for every unit (region IV)     \\ Tier 1 wrappers may lower this (then the gate is partial)
+if(type(M0) != "t_INT", M0 = 6082138);      \\ E152: exponent cap for every unit (region IV)     \\ quick-test wrappers may lower this (then the gate is partial)
 P = 320; SC = 2^P;
 
 hb(b) = { return(x^3 - 3*(b^2+b+1)*x^2 + 3*(b+1)*x - 1); };

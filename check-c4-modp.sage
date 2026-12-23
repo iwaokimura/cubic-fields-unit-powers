@@ -5,8 +5,7 @@
 ## like check-q5-genus.sage and check-qpow-genus.sage.
 ##
 ## WHY MOD P.  Over QQ, Singular's normalisation of the degree-8 plane model C_4
-## does not terminate: a run was killed after 5h13m on 2026-08-12, and an earlier
-## one after 30 min (E026 Next Steps (iii), and the same trap in E021(g)).  Over
+## does not terminate: a run was stopped after 5h13m without an answer.  Over
 ## F_p the function field is built by Hess's algorithm and the whole test takes
 ## seconds for small p.
 ##
@@ -29,7 +28,7 @@
 ## nothing: a single good prime already gives the conclusion.
 
 import sys, time
-## --- E119 gate harness (added 2026-08-19; see E119) ---
+## --- E119 gate harness ---
 import sys as _sys
 FAIL = []
 def check(c, msg):
@@ -101,7 +100,7 @@ fail = 0
 
 # --------------------------------------------------- 1. calibrate the test
 print("=" * 72)
-print("1. CALIBRATION on curves of known type (Commandment X)")
+print("1. CALIBRATION on curves of known type")
 print("=" * 72)
 
 K.<x> = FunctionField(GF(11)); RY.<Y> = K[]

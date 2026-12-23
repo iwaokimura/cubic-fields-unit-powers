@@ -1,4 +1,4 @@
-# check-phase2-reductions.sage --- E057 (E048 Phase 2) GATE, part 1.
+# check-phase2-reductions.sage --- E057: the reductions, part 1.
 #
 # What is checked here, per curve:
 #   (1) Proposition 3.4 is an IDENTITY, not an approximation: for each test

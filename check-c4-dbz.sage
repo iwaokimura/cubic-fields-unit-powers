@@ -1,4 +1,4 @@
-# check-c4-dbz.sage --- E127 stage 1: the correspondence Z of C_4 written as an
+# check-c4-dbz.sage --- E127: the correspondence Z of C_4 written as an
 # algebraic CYCLE on C_4 x C_4, and Balakrishnan--Dogra's divisor D(b,z).
 #
 # E126 showed that the local heights h_v are not functions of the pair of
@@ -33,7 +33,7 @@
 #        one exact identity in E(Q):
 #                    B - 4 phi(b) + 2 P_0 = O .
 #
-#   (D)  the sigma-decomposition that stage 2 will use:  for ell != p,
+#   (D)  the sigma-decomposition that group (H) uses:  for ell != p,
 #        h_ell(z-b, D(b,z)) = h_{E,ell}(phi(z)-phi(b), B - 2phi(b) - 2phi(z))
 #                             + (1/2) h_ell(n_z, n_z) - (1/2) h_ell(n_b, n_b).
 #
@@ -42,7 +42,7 @@
 #        multiplication -- so the Prym term cannot be routed through elliptic
 #        curves, and ell = 2 needs a model of C_4 over Z_2.
 #
-#   (H)  STAGE 2 (vertical part).  q_ell = (elliptic term) + (1/2)[Lambda(d(n_z))
+#   (H)  THE VERTICAL PART.  q_ell = (elliptic term) + (1/2)[Lambda(d(n_z))
 #        - Lambda(d(n_b))] reproduces the measured q_3 on all eight points where
 #        it is defined -- Magma-free, no lindep, no Betts--Dogra scalar -- and
 #        reproduces six of eight at ell = 2, failing on t = -2.
@@ -56,7 +56,7 @@
 #        E126(c) shows is the best any representative-free split can do.  The
 #        fractional parts match at both primes, and nothing in paper2 moves.
 #
-#        The block sent to magma_free (2026-08-30, at the user's instruction):
+#        The Magma input (Magma Online Calculator):
 #          P<X,Y,Z> := PolynomialRing(Rationals(), 3);
 #          F := Y^4 - 6*(X-Z)^2*Y^2 + 27*X^4 - 108*X*Z^3;
 #          C := Curve(ProjectiveSpace(P), F);
@@ -66,7 +66,7 @@
 #                                   p`point_reduction, p`component_indices;
 #        Magma 2.29-9, 0.28 s.  The output is transcribed in group (I).
 #
-#   (F)  STAGE 3, run before stage 2 at the user's instruction: does the Prym
+#   (F)  Run before group (H): does the Prym
 #        term vanish at ell = 3?  ANSWER: NO.  The elliptic term is an exact
 #        classical computation on y^2 = x^3-36x (Tate's algorithm and Neron
 #        local heights, no Betts--Dogra normalisation), and it reproduces the
@@ -322,7 +322,7 @@ def group_B():
     info("  D'(b,z) = 2R - phi^*[(e_b-Q)+(e_b-R)-(e_b-P)] - 2(sigma b) "
          "- phi^*[(e_z+Q)+(e_z+R)-(e_z+P)] - 2(sigma z),")
     info("of degree 8-2-2-2-2 = 0, with the same class, and with support "
-         "avoiding b and z whenever Q, R, P are not O.  Stage 2 uses this one")
+         "avoiding b and z whenever Q, R, P are not O.  A full Gross computation would use this one")
 
 
 def group_C():
@@ -439,8 +439,8 @@ def group_C():
 
 
 def group_D():
-    """(D)  The sigma-decomposition of h_ell, for stage 2."""
-    print("(D) THE DECOMPOSITION OF h_ell THAT STAGE 2 WILL USE")
+    """(D)  The sigma-decomposition of h_ell, for group (H)."""
+    print("(D) THE DECOMPOSITION OF h_ell THAT GROUP (H) USES")
     phi_ez_eb = dv(z=1, sz=1, b=-1, sb=-1)
     n_b = dv(b=1, sb=-1)
     n_z = dv(z=1, sz=-1)
@@ -469,13 +469,13 @@ def group_D():
          "living on the elliptic quotient.  The difference from their "
          "bielliptic case is the Prym term (1/2)h_ell(n_z,n_z): C_4 has genus "
          "3 with a 2-dimensional Prym, so it does NOT reduce to a second "
-         "elliptic curve.  Whether it vanishes at ell = 2,3 is E127 stage 3, "
+         "elliptic curve.  Whether it vanishes at ell = 2,3 is group (F), "
          "and E126 Addendum (h) is evidence that something like it does")
     check(True, "recorded; no computation in this group")
 
 
 # ---------------------------------------------------------------------------
-# (F)  Stage 3, run before stage 2 at the user's instruction (2026-08-29):
+# (F)  Run before group (H):
 #      does the Prym term vanish at ell = 3?
 # ---------------------------------------------------------------------------
 
@@ -509,7 +509,7 @@ def diag_coeff(D1, D2):
 
 def group_F():
     """(F)  The elliptic term of D(b,z), exactly, at 2, 3 and beyond."""
-    print("(F) STAGE 3 FIRST: DOES THE PRYM TERM VANISH?")
+    print("(F) DOES THE PRYM TERM VANISH?")
 
     # (F1) calibration of SageMath's normalisation, at good primes
     ok = True
@@ -665,7 +665,7 @@ def group_F():
           "at every other prime up to 43 the elliptic term does vanish, so 5 "
           "is not an artefact of the range")
 
-    info("*** ANSWER TO THE QUESTION PUT IN THIS SESSION: NO.  The Prym term "
+    info("*** ANSWER: NO.  The Prym term "
          "does not vanish at ell = 3, and it does not vanish at 2 or at 5 "
          "either.  h_ell is NOT the local height of the elliptic quotient. ***")
     info("A structural reason, independent of these numbers: Aut(C_4) = Z/2 "
@@ -679,12 +679,12 @@ def group_F():
          "classical computation -- Tate's algorithm and Neron local heights on "
          "y^2 = x^3-36x, with no Betts--Dogra normalisation anywhere -- and it "
          "reproduces both partitions.  What it does not do is give the values, "
-         "so stage 2 (the regular model at ell = 3) is not bypassed")
+         "so the regular model at ell = 3 (group (H)) is not bypassed")
 
 
 # ---------------------------------------------------------------------------
-# (G)  What the Prym is: closing E127 Next Step 2.
-# (H)  Stage 2: the vertical part of the Prym term against the measurement.
+# (G)  What the Prym is.
+# (H)  The vertical part of the Prym term against the measurement.
 # ---------------------------------------------------------------------------
 
 def group_G():
@@ -740,7 +740,7 @@ def group_G():
           "L_p = (1-aT+pT^2)(1-a'T+pT^2), the field Q(a) is Q(sqrt %s) at "
           "p = 7, 11, 13.  RM by a fixed real quadratic field would force one "
           "field ***" % discs)
-    info("*** E127 Next Step 2 is closed in the negative: the Prym term cannot "
+    info("*** So the Prym term cannot "
          "be computed as a height on elliptic curves over a number field, "
          "because the Prym is not built out of elliptic curves.  Any route to "
          "h_2 through the Prym needs a model of C_4 over Z_2 ***")
@@ -765,8 +765,8 @@ MEASURED = {3: {(1, 3): 0, (1, -3): 0, (-1, 3): QQ(1)/2, (-1, -3): QQ(1)/2,
 
 
 def group_H():
-    """(H)  Stage 2: elliptic term + vertical Prym term against the measurement."""
-    print("(H) STAGE 2: THE VERTICAL PART OF THE PRYM TERM")
+    """(H)  Elliptic term + vertical Prym term against the measurement."""
+    print("(H) THE VERTICAL PART OF THE PRYM TERM")
     info("n_x = (x) - (sigma x) is supported at RATIONAL points, so its "
          "component vector is E125(c)'s partition at ell = 3 and E104's at "
          "ell = 2, and the vertical part of its self-pairing is the Lambda "
@@ -843,7 +843,7 @@ def group_H():
 
 def group_I():
     """(I)  The missing term: the horizontal intersection of the sigma-pair."""
-    print("(I) THE RESOLUTION OF (n): THE SIGMA-PAIR'S HORIZONTAL TERM")
+    print("(I) THE SIGMA-PAIR'S HORIZONTAL TERM")
     info("q(n_z,n_z) has a horizontal half too, and its only cross term is "
          "-2(bar z . bar sigma z).  So the completed formula is")
     info("   q_ell(z) = elliptic + (1/2)[Lambda(d(n_z)) - Lambda(d(n_b))] "
@@ -905,8 +905,8 @@ def group_I():
           "NOT the intersection number: the blow-ups separate the pair, and "
           "reading the plane model instead of the regular one would have given "
           "the wrong answer")
-    info("AT ell = 2, MAGMA WAS ASKED (magma_free, 2026-08-30, with the user's "
-         "explicit instruction; the block sent is in the header of this file). "
+    info("AT ell = 2, MAGMA WAS ASKED (the Magma Online Calculator; the "
+         "input is in the header of this file). "
          "PointOnRegularModel on all nine points returns:")
     MAG = {(-2, 6): ('<3,1>', [-2, -3, -1], [0, 1, 1], 5),
            (-2, -6): ('<3,1>', [-2, 3, -1], [0, 1, 1], 5),
@@ -955,12 +955,12 @@ def group_I():
     check(1 - QQ(1)/2 - 0 == QQ(1)/2,
           "at ell = 3 the same formula gives 1 - 1/2 - 0 = 1/2, which is the "
           "measured value on the nose: there the integer happens to be 0")
-    info("*** SO (n) IS RESOLVED AND NOTHING MOVES.  Upsilon is unchanged, and "
-         "the alarm of Addendum 2(n) was raised on a formula that had dropped "
+    info("*** SO NOTHING MOVES.  Upsilon is unchanged: the discrepancy came "
+         "from a formula that had dropped "
          "the horizontal term.  What this route gives is q_ell modulo Z, and "
          "modulo Z it agrees with E093 at BOTH primes.  Pinning the integer "
          "needs a fixed divisor representative -- the moved D'(b,z) -- which "
-         "is the full Gross computation, still not done. ***")
+         "is the full Gross computation, not done here. ***")
     info("The by-product is the one that bears on Magma: E104's partition, "
          "which paper2's rem:certificate discloses as 'not verified here', is "
          "now READ off PointOnRegularModel's patch and reduction data rather "
@@ -968,7 +968,7 @@ def group_I():
 
 
 def group_EFG():
-    print("(E) NOT COMPLETED IN THIS SESSION")
+    print("(E) NOT COMPUTED HERE")
     info("(E) the FULL Gross computation on the moved representative D'(b,z), "
          "whose support meets Q(4^(1/3)) and quadratic extensions, is NOT "
          "done.  Groups (H) and (I) compute the two halves of the Prym term "
@@ -977,15 +977,11 @@ def group_EFG():
          "measured q_ell at BOTH primes")
     info("ell = 2 still needs a regular model: group (F) closed the elliptic "
          "bypass and group (G) closed the Prym-through-elliptic-curves bypass")
-    info("E127 section 8 item 3 stands: if stage 2's derived q_3 "
-         "disagrees with the measured 4212, stop and report, because "
-         "D(b,z), E125's model and E093's measurement cannot be told apart "
-         "from a single disagreement")
 
 
 def main():
     t00 = time.time()
-    print("=== check-c4-dbz.sage --- E127 stage 1: the cycle Z and D(b,z) ===")
+    print("=== check-c4-dbz.sage --- E127: the cycle Z and D(b,z) ===")
     group_A()
     group_B()
     group_C()

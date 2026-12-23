@@ -1,6 +1,9 @@
 # check-bd-chain.sage --- E102: the Betts-Dogra chain mu_F -> j_Gamma -> h_ell,
 # checked against a published example, and the factor 4 located.
 #
+# NB: theorem, equation and example numbers of [BDMTV2023] in this file are those
+# of arXiv:2101.01862v4.
+#
 # Run: sage check-bd-chain.sage
 #
 # WHY.  E101 measured epsilon = 1/2, so the port's theta is half the

@@ -19,7 +19,7 @@
 ## and over GF(p).  The plane-curve route via Singular's normal.lib works.
 
 import sys
-## --- E119 gate harness (added 2026-08-19; see E119) ---
+## --- E119 gate harness ---
 import sys as _sys
 FAIL = []
 def check(c, msg):

@@ -4,8 +4,7 @@
 # blow-ups of P^1 over Z_ell and of the double covers built on top of them.
 #
 # E128.  Loaded by check-liu-examples.sage and check-c4-l2model.sage.
-# Numbering follows the v3 PDF (checked against it 2026-10-31; until then
-# these comments carried the numbers of an earlier version):
+# Numbering follows the v3 PDF:
 #   Def. 2.3          lambda_m(B) = sup_y min{2 ord(a), ord(b)}
 #   Prop. 2.6         lambda <= ord(disc), with equality when char k != 2
 #   Prop. 2.9         B regular over m  <=>  lambda_m(B) <= 1
@@ -391,7 +390,7 @@ class LiuChart:
         ctot = self.R(0)
         for _ in range(40):
             oa, ob = self.ord(a), self.ord(b)
-            # E128 Addendum (2026-09-01).
+            # E128 Addendum.
             # Lemma 2.10(1) is tested BEFORE b is required to be
             # non-zero.  Definition 2.3 asks only that B be reduced, so
             # y^2+ay+b may factor over A; the translation that Lemma 2.10(2b)
@@ -903,7 +902,7 @@ def normalize_over_line(base, a, b, verbose=False):
 
     Inside the loop ctot is kept in the scale of the CURRENT generator
     (y_cur = y/ell^scale - ctot), so it is multiplied by ell^scale on return.
-    (Until 2026-11-04 ctot was returned as it stood, which is right only when
+    (An earlier version returned ctot as it stood, which is right only when
     r = 0 or c = 0 -- the two cases that occur for C_4 at ell = 2 and 3.)"""
     ell = base.ell
     Rs = a.parent()
@@ -1076,7 +1075,8 @@ def genus_of_fibre(M, mult, genus):
     g - sum m_i delta_i: it equals g iff (M being right) every component is
     regular.  Equality with g is therefore a check of M, and of the regularity
     of every component, that does not depend on how the resolution was found.
-    (Until 2026-11-04 this docstring took the g_i to be arithmetic genera.)"""
+    (An earlier version of this docstring took the g_i to be arithmetic
+    genera.)"""
     n = M.nrows()
     tot = sum(mult[i] * (2 * genus[i] - 2 - M[i, i]) for i in range(n))
     assert tot % 2 == 0, "odd K.F"
@@ -1150,7 +1150,7 @@ def theta_genus(res, lab):
     is regular; a singular point of Theta lowers the value by its delta
     invariant, because the different below is that of the extension of
     function fields and does not see singular points.  genus_of_fibre() turns
-    these values into a regularity check (see there).  (Until 2026-11-04 this
+    these values into a regularity check (see there).  (An earlier version of this
     docstring called the value p_a, which is wrong when Theta is singular.)
 
     e = 2, or Theta_lab split: Theta is isomorphic to E_lab (or is two copies
@@ -1708,8 +1708,8 @@ def local_split(base, abar, bbar):
     If g has a pole of odd order there is no root.  A pole of even order 2n
     with leading coefficient c is removed by Z -> Z + sqrt(c) X^{-n}, which
     leaves a pole of order < 2n; and once g is regular at 0, Hensel's lemma
-    (the derivative is 1) gives a root iff Tr_{k/F_2} g(0) = 0.  (Until
-    2026-11-04 every pole was treated as odd; that answered False for
+    (the derivative is 1) gives a root iff Tr_{k/F_2} g(0) = 0.  (An earlier
+    version treated every pole as odd; that answered False for
     Y^2 + XY + 1 + X = (Y + 1)(Y + X + 1).  The runs behind the paper never
     reached that branch.)"""
     kT = base.kT
@@ -2142,7 +2142,7 @@ def round2_search(res1, g, P=10, verbose=False):
 #
 # E128 looked for the singular points of the next double cover among the closed
 # points of degree <= 2 of each component of the closed fibre.  That is a
-# heuristic, and it is what the [GAP] of E128 (i) recorded.  Section 5.2 is
+# heuristic, and it was the open point of E128 (i).  Section 5.2 is
 # however a prescription for an EXACT finite candidate set, and it can be run
 # at the generic point of a component Gamma of psi^{-1}(E): the candidates are
 # then the zeros of an explicit element of k(Gamma) -- a divisor, not a bound.
@@ -2609,8 +2609,8 @@ def component_next_cover_points(chart, coord, a1, b1, ucov, prec=None,
     node first, covers levels 0 and 1.  Every level is checked as it is read:
     with ``r`` given, a residue at level n is exact iff 2r+n < prec (the
     condition for b_1, which implies the one for a_1), and
-    GenericComponent.resid() asserts n < prec - 2r.  (Until 2026-11-04 only
-    prec >= 2 was asserted; no run behind the paper had prec set here.)"""
+    GenericComponent.resid() asserts n < prec - 2r.  (An earlier version
+    asserted only prec >= 2; no run behind the paper had prec set here.)"""
     assert prec is None or r is not None, \
         "a truncated parent needs r to bound the levels read"
     levcap = None if prec is None else prec - 2 * r

@@ -36,7 +36,7 @@
 # WHAT ELSE THIS GATE BUYS.  Groups (1)-(3) are the port's first end-to-end run
 # on a curve it has never seen, checked against SageMath's Mordell-Weil groups:
 # int_b^P omega_i must equal the exact multiple of an elliptic logarithm that
-# the class table says it is.  If Phase 1-4 had a curve-specific bug, it would
+# the class table says it is.  If padic/ had a curve-specific bug, it would
 # show here.
 
 import sys, os, time
@@ -204,8 +204,8 @@ def main():
           "int_b^P omega_0 = m_+ log_{E_+}(g_+) and int_b^P omega_1 = "
           "-m_- log_{E_-}(g_-) at all ten rational points, to the certificate "
           "p^%d.  The port's Coleman integrals on a curve it has never seen "
-          "reproduce SageMath's Mordell-Weil arithmetic exactly: Phases 1-4 "
-          "carry no curve-specific bug" % cert)
+          "reproduce SageMath's Mordell-Weil arithmetic exactly: padic/ "
+          "carries no curve-specific bug" % cert)
 
     print("(4) B FROM OUTSIDE, theta FROM THE PORT")
     # E134: the height is computed here (MST Algorithm 3.1 + (1.1)), but c still

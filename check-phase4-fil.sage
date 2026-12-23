@@ -1,4 +1,8 @@
-# check-phase4-fil.sage --- E065 (E048 Phase 4) GATE, part 4.
+# check-phase4-fil.sage --- E065: Hodge filtration, steps (ii)-(iii), part 4.
+#
+# NB: the numbers of [BDM+19] in this file, and every formula called "printed",
+# are those of arXiv:1711.05846v1; where this file finds such a formula wrong,
+# the published version (Ann. of Math. 189 (2019)) corrects it.
 #
 # Steps (ii) and (iii) of the Hodge filtration algorithm, Balakrishnan-Dogra-
 # Mueller-Tuitman-Vonk (2019) §4.5: the local solutions g_x, then the constants

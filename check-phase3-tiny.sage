@@ -1,4 +1,4 @@
-# check-phase3-tiny.sage --- E060 (E048 Phase 3) GATE, part 1.
+# check-phase3-tiny.sage --- E060: tiny integrals, part 1.
 #
 # Tiny integrals (Balakrishnan-Tuitman Algorithm 3.4) at good finite points.
 # Four checks, in increasing order of what they can catch:

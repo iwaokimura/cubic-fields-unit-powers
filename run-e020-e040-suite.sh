@@ -1,16 +1,14 @@
 #!/bin/sh
-# run-e020-e040-suite.sh --- E119 Phase 3: the regression suite for E020-E040.
+# run-e020-e040-suite.sh --- E119: the regression suite for E020-E040.
 #
 # Runs all 30 scripts named by E020 ... E040 and
 # collects their gate lines.  Every script prints exactly one line
 #     EXXX GATE: GREEN            (0 failures)
 #     EXXX GATE: *** RED ***      (n failures)
-# Before E119 (2026-08-19) none of them printed a verdict at all, so
-# "the script still runs" was the only thing a re-run could establish.
 #
 # Usage:  sh run-e020-e040-suite.sh [outdir] [jobs]
 #
-# PARALLEL since 2026-08-20 (user request).  The scripts are run JOBS at a
+# PARALLEL.  The scripts are run JOBS at a
 # time, default 8.  This is safe because no script in the suite writes a file:
 # each one's entire output is stdout, redirected here to its own "$OUT/$f.log",
 # so two concurrent scripts share nothing.  Checked before parallelising --
@@ -51,8 +49,8 @@ mkdir -p "$OUT"
 # --- provenance ------------------------------------------------------------
 # The two halves of the suite do NOT run the same PARI.  The .gp scripts use
 # the gp binary on PATH; the .sage scripts use the libpari that Sage links,
-# which is a separate build and is NOT changed by upgrading gp.  On 2026-08-20
-# that was gp 2.17.4 against Sage's PARI 2.17.1.  Recorded here so that a run
+# which is a separate build and is NOT changed by upgrading gp (e.g. gp
+# 2.17.4 against Sage's PARI 2.17.1).  Recorded here so that a run
 # log says for itself what produced it -- the scripts' own output does not.
 {
   echo "# gp    : $(command -v gp)"

@@ -1,5 +1,5 @@
 r"""
-frobstruct --- E048 Phase 4, step (6b): the Frobenius structure on
+frobstruct --- E048, step (6b): the Frobenius structure on
 A_Z, i.e. equation (22) of
 
   J. S. Balakrishnan, N. Dogra, J. S. Mueller, J. Tuitman, J. Vonk,
@@ -76,7 +76,7 @@ TWO CONSTRAINTS ON THE INPUT THAT §5 DOES NOT MENTION.  First, the base point
 must be a GOOD point: the r-adic representation of f, g and h converges only
 where ord_p(r(x)) < 1/p ([BT] Prop 4.3, Rmk 4.4), so f(b) = 0 cannot even be
 imposed at a very bad point.  E068-E070 took b = (0,0) for C_4, which is very
-bad at p = 13 (x divides r), and Phase 4 moves to (t,w) = (1,3).  Second, Z has
+bad at p = 13 (x divides r), and the base point used here is (t,w) = (1,3).  Second, Z has
 to be rescaled so that eta is p-integral; see _rescale_Z.
 
 E073 ADDS (23) AND (24), the trivialisation itself.  Solving (22) gives the

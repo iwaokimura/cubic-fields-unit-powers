@@ -1,7 +1,7 @@
-# check-qc-gate0.sage --- E065 (E048 Phase 4) GATE 0.
+# check-qc-gate0.sage --- E065: preliminary checks.
 #
-# The four cheap, decisive checks that E065 requires BEFORE any quadratic
-# Chabauty code is written.  Same discipline as E048's Phase 0.
+# The four cheap, decisive checks that decide whether quadratic Chabauty
+# applies to C_4.
 #
 #   (a) Does C_4 have potentially good reduction at l = 2, 3?  The one input of
 #       BDMTV Algorithm 3.12 that its authors call outside the scope of their
@@ -14,8 +14,8 @@
 #       measure what the resulting prime costs on the bad point (0,0).
 #   (d) Can the cup product be read off Frobenius via Phi^T M Phi = p M?
 #
-# ((b), the count of unknowns in the height pairing, is arithmetic done in the
-# report: it needs no computation beyond what is printed here.)
+# ((b), the count of unknowns in the height pairing, is arithmetic that needs
+# no computation beyond what is printed here.)
 #
 # Run: sage check-qc-gate0.sage
 
@@ -229,7 +229,7 @@ def cup_from_frobenius(label, Qxy, p, N):
 
 
 def main():
-    print("=== check-qc-gate0.sage --- E065 Gate 0 (BDMTV Alg 3.12) ===")
+    print("=== check-qc-gate0.sage --- E065 (BDMTV Alg 3.12) ===")
     print()
     branch_locus()
     print()
@@ -261,7 +261,7 @@ def main():
     print("     the cup product down -- for the very reason (rho >= 2) that")
     print("     makes quadratic Chabauty applicable to C_4 at all.")
     print("=" * 70)
-    print("GATE 0: see E065 for the reading of these numbers.")
+    print("end of check-qc-gate0.sage")
 
 
 main()

@@ -1,11 +1,11 @@
-# check-singular-ord.sage -- feasibility study for E130 (user's suggestion).
+# check-singular-ord.sage -- feasibility study for E130.
 #
 # E129's addendum localised the non-termination of E128 (i') in depurate(),
 # which iterates the rewriting ell^e -> f^e on every coefficient that is not an
 # ell-adic unit and diverges when f's own coefficients are not units.
 #
-# The user proposed using Singular (through Sage's interface) for the blow-ups,
-# via resolve.lib, and Macaulay2's ReesAlgebra.  This script measures what is
+# Singular (through Sage's interface), via resolve.lib, and Macaulay2's
+# ReesAlgebra are candidates for the blow-ups.  This script measures what is
 # actually available and what would actually help:
 #
 #   (A) the ring we need -- A = O[S,T]/(f-ell) localised at m = (S,T) -- is

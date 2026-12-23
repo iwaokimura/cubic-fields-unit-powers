@@ -3,10 +3,10 @@
 #
 # Run: sage check-c4-zeroeq.sage        (about 4 minutes)
 #
-# WHY.  E088 and E089's Next Steps both said: compute theta(0,0) through
+# WHY.  The next step after E088 and E089 is to compute theta(0,0) through
 # chart 2, solve for the Prym coefficients, and spend the one consistency check
-# the system still affords.  Working out what that needs turned up two things
-# the plan had not noticed, and this gate records both.
+# the system still affords.  Working out what that needs turned up two facts,
+# and this gate records both.
 #
 # (A) THE BASE-POINT LAW FOR h_ell IS NOT A GUESS.  [BDMTV2023] Theorem 3.2
 #     (quoted from arXiv:2101.01862, which
@@ -181,7 +181,7 @@ def main():
     beta_b = list(LH.frob_data(Pb)[1])
 
     def integral_reps(P, Q, e=None):
-        """int_P^Q of the phase-4 forms, as a vector over Q_p (E081)."""
+        """int_P^Q of the phase4_basis() forms, as a vector over Q_p (E081)."""
         if P.is_bad() or Q.is_bad():
             ee = ZZ(e)
             comp = [qp_part(c, ee)

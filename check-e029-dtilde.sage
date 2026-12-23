@@ -1,4 +1,4 @@
-## check-e029-dtilde.sage --- E029 Phase 1: the base curve D~ of the tower
+## check-e029-dtilde.sage --- E029 Step 1: the base curve D~ of the tower
 ##
 ## E029, Step 1.  Let T = {(e1,e2,e3) : e1 e2 e3 = 1} = G_m^2 and
 ## let A^2_{A,B} = T/S_3 be the adjoint quotient (X^3 - B X^2 + A X - 1).  The
@@ -22,7 +22,7 @@
 ## NOT attained: D~ is degenerate for its Newton polygon.
 
 import sys
-## --- E119 gate harness (added 2026-08-19; see E119) ---
+## --- E119 gate harness ---
 import sys as _sys
 FAIL = []
 def check(c, msg):
@@ -203,7 +203,7 @@ print("     Riemann-Hurwitz on the S_3-cover instead.")
 sys.stdout.flush()
 
 print()
-print("=== summary of Phase 1 ===")
+print("=== summary of Step 1 ===")
 print("  g(D~_1) = %s (predicted 0),  g(D~) = %s (predicted 1)" % (g1, gD))
 print("  branch locus of D~ -> A^1_b : b = 0 and b^3 = 4, four points, monodromy a")
 print("  transposition at each; b = infinity unramified, 6 points on D~.")

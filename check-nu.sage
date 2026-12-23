@@ -1,6 +1,9 @@
 # check-nu.sage --- E096: the constant nu between SageMath's p-adic height and
 # the Coleman-Gross height this project uses -- and why it does not matter.
 #
+# NB: theorem, equation and example numbers of [BDMTV2023] in this file are those
+# of arXiv:2101.01862v4.
+#
 # Run: sage check-nu.sage
 #
 # THE QUESTION.  E094 imported B_11 from SageMath's padic_height and had to
@@ -206,11 +209,11 @@ def main():
          "labelled 'a convention, not a theorem' -- or E084's mu_Z, which E084 "
          "itself found had to be repaired because the printed formula fails a "
          "consistency condition on this curve.")
-    info("The way to settle it from inside the project is the calibration the "
-         "plan named long ago: a genus-2 BIELLIPTIC curve, where J ~ E' x E'' "
+    info("One way to settle it is a calibration "
+         "on a genus-2 BIELLIPTIC curve, where J ~ E' x E'' "
          "and SageMath supplies BOTH Gram entries, so theta has to equal "
-         "B(E_1,E_2) on the nose and epsilon is read off.  That is a full run "
-         "of Phase 4-5 on a new curve, not a lemma.")
+         "B(E_1,E_2) on the nose and epsilon is read off.  That needs the whole "
+         "height computation on a new curve, not a lemma.")
 
     print("=" * 72)
     print("E096 GATE: %s   (%d failures, %.0f s)"

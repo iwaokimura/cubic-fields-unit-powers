@@ -78,7 +78,7 @@
 #       Both are centred at b', which is why the gate CHECKS that b' is a
 #       Teichmuller point rather than assuming it.
 #   (6) THE PAYOFF: theta_Z as a power series on ](0,0)[ of C_4 at p = 13, the
-#       one disk of Phase 5 that Section 5.3 cannot reach.  With it, the
+#       one disk that Section 5.3 cannot reach.  With it, the
 #       regularity on that disk of everything the route touches -- the six
 #       basis differentials, eta (which is NOT among them; Section 4.4 puts it
 #       in the third-kind span, and Section 5.5's caveat is about exactly this)

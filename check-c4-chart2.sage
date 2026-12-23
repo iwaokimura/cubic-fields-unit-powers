@@ -77,7 +77,7 @@
 #       relation, hence invisible to det T_i.
 #   (7) PRECISION.  Chart 2 certifies the disk to p^cert with no ramified
 #       extension at all; chart 1 (E081) manages p^2, Algorithm 3.12 being the
-#       bottleneck.  If chart 2 wins, it is the better route for Phase 5.
+#       bottleneck.
 #   (8) NEGATIVE CONTROLS: A^t, A^{-1} and lambda = 1 must each break check (5).
 #
 # Run: sage check-c4-chart2.sage

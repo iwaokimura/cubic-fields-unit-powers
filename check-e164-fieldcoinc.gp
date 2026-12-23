@@ -12,11 +12,18 @@
 \\      give eta_{b1} < (M0/0.17377)^2, and Lemma 8.1 gives |b1| < BMAX = 2.1 * 10^7.
 \\  (P) The b with n(b) even and |b| < BMAX: paper 1, Theorem thm:iff (Pell D^2 - 3E^2 = 1),
 \\      enumerated exactly (section P), with a brute-force control for |b| <= NBRUTE.
-\\      The b with n(b) odd and >= 3, |b| < BMAX: only b = 3 (paper 2, Theorem C, which
-\\      covers |b| <= 10^30).  This is the only use of Theorem C.
+\\  (Q) The b with n(b) odd and >= 3, |b| < BMAX: some odd prime q divides n(b), and by
+\\      Prop. 2.2 the unit u = eta_0^(n(b)/q) gives an integral point (A,B) of C_q over b.
+\\      u^q = eta_b < 3 BMAX^2 + 3 BMAX + 5 <= 4 BMAX^2 ((12)), u >= rho > RHO (Lemma 8.2), so
+\\      RHO^q < 4 BMAX^2 (q <= 113), and |A| <= 2 floor((4 BMAX^2)^(1/2q)) + 3 (Lemma 8.1,
+\\      the box (13)).  For every such q and A, the integral roots B of F_q(A, .) exactly:
+\\      only (q, b) = (3, 9), (13, 3) (section Q).  As 9 is in the Pell list, b = 3 is the only
+\\      b with n(b) odd and >= 3.  The same scan for q = 2 returns the Pell list.  So paper 2,
+\\      Theorem C is not used.
 \\  (U) For each such b: the fundamental unit eta_0 of K_b, exactly, by taking p-th roots
-\\      while they exist (a p-th root of u > 1 needs p <= log u / log rho, Smyth = Lemma 8.2,
-\\      and exists iff P_u(x^p) has a cubic factor).  So n(b) is computed, not assumed.
+\\      while they exist (a p-th root of u > 1 needs RHO^p < u, Smyth = Lemma 8.2, decided by
+\\      exact rational comparison with an upper bound of u; and it exists iff P_u(x^p) has a
+\\      cubic factor).  So n(b) is computed, not assumed.
 \\  (S) For 1 <= j <= J: is eta_0^j of family type (exact charpoly)?  For J < j < M0:
 \\      ||j xi|| <= (13/pi) eta_0^(-j/2) (Lemma 10.10, valid once eta_0^j > 10^15) is
 \\      excluded by the best-approximation certificate of check-two-logs.gp (Prop. 10.14).
@@ -37,10 +44,12 @@ check(c, msg) = { if(!c, printf("   [FAIL] %s\n", msg); FAIL++); return(c); };
 \\ parameters; a wrapper may override them (then the gate says PARTIAL)
 if(type(M0) != "t_INT", M0 = 6082138);          \\ Prop. 10.17
 if(type(BMAX) != "t_INT", BMAX = 21000000);     \\ bound for |b1| from (R)
-if(type(BLIST) != "t_INT", BLIST = BMAX);       \\ fields examined: |b| < BLIST (Tier 1 lowers it)
+if(type(BLIST) != "t_INT", BLIST = BMAX);       \\ fields examined: |b| < BLIST (a quick test lowers it)
 if(type(NBRUTE) != "t_INT", NBRUTE = 3000);     \\ brute-force control of the Pell list
 if(type(GCONST) != "t_FRAC", GCONST = 17377/100000);  \\ Lemma G's constant (RED test raises it)
 if(type(JSTART) != "t_INT", JSTART = 1);        \\ first exponent scanned (RED test sets 2)
+if(type(QSTART) != "t_INT", QSTART = 3);        \\ first odd prime of section Q (RED test sets 17)
+if(type(PCAP) != "t_INT", PCAP = 0);            \\ RED test: cap the primes tried in (U) (0 = no cap)
 P = 320; SC = 2^P;
 RHO = 13247/10000;                              \\ rho > RHO (checked in section G)
 
@@ -96,9 +105,9 @@ secG(PI) = {
   chi = cosbr(PI[1]/6 - d)[2];             \\ >= cos(pi/6 - d)
   check(3*clo - 5/1000 >= rlo, "(iii) r >= (3 cos(pi/6+0.002) - 0.005) X >= 2.590 X");
   check(3*chi + 5/1000 <= rhi, "(iii) r <= (3 cos(pi/6-0.002) + 0.005) X <= 2.6061 X");
-  \\ the memo of 2026-12-21 states 2.606 here; with the bound 0.005 X of step (i) that is
-  \\ slightly too small (2.60607..), so we use 2.6061.  Step (iv) is unaffected.
-  check(3*cosbr(PI[2]/6 - d)[1] + 5/1000 > 2606/1000, "(iii) finding: 2.606 of the memo does not follow from 0.005 X (bound > 2.606)");
+  \\ 2.606 would be slightly too small here (the bound is 2.60607..), so the constant is
+  \\ 2.6061.  Step (iv) is unaffected.
+  check(3*cosbr(PI[2]/6 - d)[1] + 5/1000 > 2606/1000, "(iii) 2.6061 is needed: the bound exceeds 2.606");
   \\ (ii)+(iv): sin(pi/3 - d) = cos(pi/6 + d) >= clo, sin(pi/3 + d) = cos(pi/6 - d) <= chi
   check(rlo/chi >= elo, "(iv) eps >= r / sin(pi/3+0.002) >= 2.987 X");
   check(rhi/(clo*(1 - ep^2/24)) <= ehi, "(iv) eps <= r / (sin(pi/3-0.002)(1-eps^2/24)) <= 3.0131 X");
@@ -160,6 +169,51 @@ secP() = {
   return(L);
 };
 
+\\ ---------- (Q) the b with an odd prime q | n(b): the box (13) of paper 2, Section 8 ----------
+\\ p_q(A,B) = sum e_i^q for the roots of X^3 - B X^2 + A X - 1 (Newton, paper 2 (2))
+pqAB(q, A, B) = {
+  my(p = vector(q + 3));
+  p[1] = 3; p[2] = B; p[3] = B^2 - 2*A;
+  for(k = 3, q, p[k+1] = B*p[k] - A*p[k-1] + p[k-2]);
+  return(p[q+1]);
+};
+\\ all [b, A, B] with (A,B) integral on C_q over b, |b| < BMAX, b != 0, 1, A in the box (13)
+qscanq(q) = {
+  my(Ab = 2*sqrtnint(4*BMAX^2, 2*q) + 3, P1, P2, F, v, b, L = List(), nz = 1);
+  for(A = -Ab, Ab,
+    P2 = pqAB(q, 'y, A);  P1 = pqAB(q, A, 'y);   \\ p_q(B,A) and p_q(A,B) as polynomials in B = y
+    F = P2^2 - 3*P2 + 9 - 3*P1;
+    if(F == 0, nz = 0; next);
+    foreach(nfroots(, F), B,
+      if(denominator(B) == 1,
+        v = subst(P2, 'y, B);
+        if(v % 3 == 0,
+          b = v/3 - 1;
+          if(abs(b) < BMAX && okb(b) && subst(P1, 'y, B) == 3*(b^2 + b + 1), listput(L, [b, A, B]))))));
+  check(nz, Str("(Q) F_", q, "(A, .) is not identically 0 in the box"));
+  return([vecsort(Vec(L), 1), Ab]);
+};
+secQ(Lpell) = {
+  my(qmax = 2, r, odd = List(), t0 = getabstime(), b2, s);
+  print("### (Q) b with an odd prime q | n(b), |b| < BMAX (box (13), no Theorem C) ###");
+  while(RHO^(qmax + 1) < 4*BMAX^2, qmax++);       \\ q with RHO^q < 4 BMAX^2
+  check(RHO^qmax < 4*BMAX^2 && RHO^(qmax + 1) >= 4*BMAX^2, "(Q) q range");
+  printf("   q <= %d (RHO^q < 4 BMAX^2), largest prime %d\n", qmax, precprime(qmax));
+  r = qscanq(2);
+  b2 = apply(v -> v[1], r[1]);
+  printf("   q = 2: |A| <= %d, %d values of b\n", r[2], #b2);
+  check(Set(b2) == Set(apply(v -> v[1], Lpell)), "(Q) q = 2 returns exactly the Pell list of (P)");
+  forprime(q = QSTART, qmax,
+    r = qscanq(q);
+    if(#r[1] || q <= 13, printf("   q = %d: |A| <= %d, found %s\n", q, r[2], r[1]));
+    for(i = 1, #r[1], listput(odd, [q, r[1][i][1], r[1][i][2], r[1][i][3]])));
+  odd = Vec(odd);
+  printf("   odd primes: (q, b, A, B) = %s  (%.1f s)\n", odd, (getabstime() - t0)/1000.);
+  check(odd == [[3, 9, -3, 6], [13, 3, -1, 0]], "(Q) odd primes give exactly (3,9) and (13,3)");
+  s = Set(apply(v -> v[1], Lpell));
+  return(select(t -> !setsearch(s, t), Set(apply(v -> v[2], odd))));
+};
+
 \\ ---------- (U) the fundamental unit ----------
 \\ real root bracket of a monic cubic with one real root, [lo, hi] of width 8/SC
 rootbr(g) = {
@@ -171,11 +225,16 @@ rootbr(g) = {
 };
 \\ the unit u > 1 with charpoly g; returns [g0, e]: charpoly of the fundamental unit, u = eta_0^e
 fundamental(g) = {
-  my(e = 1, found = 1, lu, F, r, h, cand);
+  my(e = 1, found = 1, L, P, F, r, h, cand);
   while(found,
     found = 0;
-    lu = log(rootbr(g)[2]*1.);
-    forprime(p = 2, floor(lu / log(RHO*1.)) + 1,
+    \\ u = v^p with v > 1 a unit of K_b forces RHO^p <= v^p = u < hi (Lemma 8.2), so the
+    \\ primes p <= P suffice; P is found by exact rational comparisons, no logarithm
+    L = rootbr(g);
+    if(!check(L != 0, "fundamental: bracket of the real root"), return([g, 0]));
+    P = 1; while(RHO^(P + 1) <= L[2], P++);
+    if(PCAP, P = min(P, PCAP));                   \\ RED test: too few primes
+    forprime(p = 2, P,
       F = factor(subst(g, x, x^p))[, 1];
       cand = select(f -> poldegree(f) == 3, F);
       for(i = 1, #cand,
@@ -215,51 +274,60 @@ cfcertM(th1, th2, lamlo, PI, M, e) = {
 };
 \\ for the unit with charpoly g: [hits, J, cert]; hits = [[j, c], ...] for JSTART <= j <= J
 fampowers(g, PI) = {
-  my(t = thetabr(g, PI), lam, J, r, u, hits = List(), ht);
-  if(t[1] == 0, return([0, 0, t]));
+  my(t = thetabr(g, PI), lam, J, r, u, hits = List(), ht, nd = 0);
+  if(t[1] == 0, return([0, 0, t, 0]));
   lam = t[3];
   J = 31; while(lam^J <= 10^15, J++);
   r = cfcertM(t[1], t[2], lam, PI, M0, J\2);
-  while(r[1] != 1 && J < 4000, J = 2*J; r = cfcertM(t[1], t[2], lam, PI, M0, J\2));
-  if(r[1] != 1, return([0, J, r]));
+  while(r[1] != 1 && J < 4000, J = 2*J; nd++; r = cfcertM(t[1], t[2], lam, PI, M0, J\2));
+  if(r[1] != 1, return([0, J, r, nd]));
   u = Mod(1, g);
   for(j = 1, J, u *= Mod(x, g); if(j >= JSTART, ht = htype(charpoly(u, x)); if(ht[1], listput(hits, [j, ht[2]]))));
-  return([Vec(hits), J, r]);
+  return([Vec(hits), J, r, nd]);
 };
 
-secS(L, PI) = {
-  my(fields = List(), F, g0, e, res, want, t0 = getabstime(), keys = List());
+secS(L, Lodd, PI) = {
+  my(fields = List(), F, g0, e, res, want, t0 = getabstime(), keys = List(), dbl = List(), Js = List(), sq);
   print("### (U)+(S) each field: fundamental unit, family-type powers j < M0 ###");
   for(i = 1, #L, if(abs(L[i][1]) < BLIST, listput(fields, [L[i][1], x^3 - L[i][3]*x^2 + L[i][2]*x - 1])));
-  if(3 < BLIST, listput(fields, [3, hb(3)]));         \\ n(b) odd >= 3: b = 3 only (Theorem C)
+  foreach(Lodd, b, if(abs(b) < BLIST, listput(fields, [b, hb(b)])));   \\ n(b) odd >= 3: section Q
+  sq = Set(apply(v -> v[1], L));
   fields = vecsort(Vec(fields), 1);
   for(i = 1, #fields,
     my(b = fields[i][1]);
     F = fundamental(fields[i][2]); g0 = F[1];
-    e = F[2] * if(b == 3, 1, 2);                         \\ the Pell list starts from alpha = sqrt(eta_b)
+    e = F[2] * if(setsearch(sq, b), 2, 1);               \\ the Pell list starts from alpha = sqrt(eta_b)
     check(charpoly(Mod(x, g0)^e, x) == hb(b), Str("b=", b, ": eta_0^", e, " == eta_b (charpoly)"));
     res = fampowers(g0, PI);
     want = if(b == 5, [[1, -1], [4, 5]], [[e, b]]);
-    printf("   b=%9d n=%2d eta_0~%.6g J=%4d gap/rhs=%.3g hits=%s\n", b, e,
-           polrootsreal(g0)[1], res[2], if(type(res[1]) != "t_VEC", 0, res[3][2]/res[3][3]), res[1]);
+    printf("   b=%9d n=%2d eta_0~%.6g J=%4d (doubled %d) gap/rhs=%.3g hits=%s\n", b, e,
+           polrootsreal(g0)[1], res[2], res[4], if(type(res[1]) != "t_VEC", 0, res[3][2]/res[3][3]), res[1]);
+    if(res[4], listput(dbl, b)); listput(Js, res[2]);
     check(type(res[1]) == "t_VEC", Str("b=", b, ": certificate for J < j < M0"));
     check(res[1] == want, Str("b=", b, ": family-type powers ", res[1], " == ", want));
     listput(keys, [Vec(polredabs(g0)), b]));
   keys = vecsort(Vec(keys), 1);
   for(i = 2, #keys, check(keys[i][1] != keys[i-1][1], Str("(D) K_", keys[i-1][2], " != K_", keys[i][2])));
-  printf("   %d fields in %.1f s\n", #fields, (getabstime() - t0)/1000.);
-  return(#fields);
+  printf("   %d fields in %.1f s; J doubled for b = %s; J from %d to %d\n", #fields,
+         (getabstime() - t0)/1000., Vec(dbl), vecmin(Vec(Js)), vecmax(Vec(Js)));
+  return([#fields, Vec(dbl), vecmin(Vec(Js)), vecmax(Vec(Js))]);
 };
 
 run() = {
-  my(PI, L, nf, full);
+  my(PI, L, Lodd, nf, full);
   default(realprecision, 120);
   PI = pibr();
   secG(PI);
   L = secP();
-  nf = secS(L, PI);
-  full = (M0 == 6082138 && BMAX == 21000000 && BLIST == BMAX && GCONST == 17377/100000 && JSTART == 1);
-  if(full, check(nf == 25, Str("25 fields examined (got ", nf, ")")));
+  Lodd = secQ(L);
+  check(Lodd == [3], Str("(Q) b with n(b) odd >= 3 and not in the Pell list: ", Lodd, " == [3]"));
+  nf = secS(L, Lodd, PI);
+  full = (M0 == 6082138 && BMAX == 21000000 && BLIST == BMAX && GCONST == 17377/100000 && JSTART == 1
+          && QSTART == 3 && PCAP == 0);
+  if(full,
+    check(nf[1] == 25, Str("25 fields examined (got ", nf[1], ")"));
+    check(nf[2] == [-3, 3, 5, 9] && nf[3] == 31 && nf[4] == 246,
+          Str("J doubled exactly for b = -3, 3, 5, 9 and 31 <= J <= 246 (paper 2, Prop. 10.20)")));
   printf("\nE164 GATE: %s%s   (%d failures)\n", if(FAIL, "*** RED ***", "GREEN"),
          if(full, "", "  [PARTIAL: parameters lowered]"), FAIL);
   if(FAIL, quit(1));

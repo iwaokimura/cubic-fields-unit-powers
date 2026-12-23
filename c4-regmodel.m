@@ -8,14 +8,10 @@
 // as of 2026-10-31); each call
 // below takes well under a second.  Nothing else in this repository needs Magma.
 //
-// Provenance.  The computation was done on 2026-08-18 (Magma V2.29-9) in five
-// calls to the online calculator, and no file of them was kept.  This script
-// reconstructs them: the four lines defining C and M2 are verbatim from the
-// research log, and the accessor calls are the ones whose output the log
-// records.  The script was run as it stands on 2026-10-31 (Magma V2.29-10,
-// 0.3 s); its output, in c4-regmodel.out, agrees with the log in every value
-// quoted below, including the components of the nine points (2/3 for
-// t = 1, -1, -1/11 and 5 for t = -2, 0).
+// The script was run as it stands on 2026-10-31 (Magma V2.29-10, 0.3 s); its
+// output is c4-regmodel.out, and the values quoted below are taken from it,
+// including the components of the nine points (2/3 for t = 1, -1, -1/11 and
+// 5 for t = -2, 0).
 // The output is quoted after each call; check-c4-regmodel.gp records it as data and
 // verifies, without Magma, everything about it that can be checked from first
 // principles (symmetry, M m = 0, rank 5 with kernel spanned by m, negative

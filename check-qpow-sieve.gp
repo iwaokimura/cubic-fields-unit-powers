@@ -22,7 +22,7 @@
 \\ -3, so the B-degree collapses mod 3.  The mod-3 condition on A is imposed
 \\ separately, exactly as in check-qpow.gp, and is a theorem there.
 
-\\ --- E119 gate harness (added 2026-08-19; see E119) ---
+\\ --- E119 gate harness ---
 FAIL = 0;
 check(c, msg) = { if(!c, printf("   [FAIL] %s\n", msg); FAIL++); return(c); };
 \\ --- end gate harness ---
@@ -111,11 +111,11 @@ print("    method: A mod p must lie in S_p = {a : C_q(a,.) has a root mod p}, fo
 print("    each of the ",#PLIST," primes ",PLIST[1]," ... ",PLIST[#PLIST],".  Survivors are then settled by");
 print("    factoring C_q(A,.) over Q.  A sieve cannot lose a solution, so this is exact.");
 print();
-print("### Tier 2: |b| <= 10^12, to be compared with check-q5.gp and check-qpow.gp ###");
+print("### |b| <= 10^12, to be compared with check-q5.gp and check-qpow.gp ###");
 verify(5, 10^12, PLIST);
 verify(13, 10^12, PLIST);
 print();
-print("### Tier 3: |b| <= 10^30, all four exponents ###");
+print("### |b| <= 10^30, all four exponents ###");
 foreach([5,7,11,13], q, verify(q, 10^30, PLIST));
 
 print();

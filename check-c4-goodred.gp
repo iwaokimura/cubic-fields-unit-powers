@@ -7,8 +7,7 @@
 \\ specialisation of gonality, which needs GOOD REDUCTION -- and that step was
 \\ flagged [GAP].
 \\
-\\ HOW IT IS CLOSED.  Greuel-Pfister, Thm 33 + Cor 34 (see the header of
-\\ E036 for the full citation): for a flat family of affine Noetherian
+\\ HOW IT IS CLOSED.  Greuel-Pfister, Thm 33 + Cor 34: for a flat family of affine Noetherian
 \\ schemes over the spectrum of a PID, with Nagata total space, no 1-dimensional
 \\ components, Coker(normalisation) finite over the base, and fibres having only
 \\ finitely many isolated non-normal singularities, a SIMULTANEOUS NORMALISATION
@@ -48,13 +47,13 @@
 \\ have gcd 1 -- a gcd over F_5[s] decides this over F_5-bar with no extension
 \\ arithmetic at all.
 \\
-\\ CALIBRATION (Commandment X).  Section 0 runs the same test on the nodal cubic
+\\ CALIBRATION.  Section 0 runs the same test on the nodal cubic
 \\ Y^2 Z = X^3 + X^2 Z, whose unique singular point is the node [0:0:1]: the test
 \\ must REJECT exactly the 6 lines of P^2(F_5) through [0:0:1] and accept the
 \\ other 25.
 
 \\ variable priority: X > Y > Z must be created first
-\\ --- E119 gate harness (added 2026-08-19; see E119) ---
+\\ --- E119 gate harness ---
 FAIL = 0;
 check(c, msg) = { if(!c, printf("   [FAIL] %s\n", msg); FAIL++); return(c); };
 \\ --- end gate harness ---

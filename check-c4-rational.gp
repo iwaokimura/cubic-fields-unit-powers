@@ -36,12 +36,12 @@
 \\ Section 2 checks this against E026(c), which lists 4 | n(b) exactly for
 \\ b = -75, -3, 5, 96.
 
-\\ --- E119 gate harness (added 2026-08-19; see E119) ---
+\\ --- E119 gate harness ---
 FAIL = 0;
 check(c, msg) = { if(!c, printf("   [FAIL] %s\n", msg); FAIL++); return(c); };
 \\ --- end gate harness ---
 
-NMAX = 100;      \\ |n| <= NMAX in the scan; the 400 run is reported in the research log
+NMAX = 100;      \\ |n| <= NMAX in the scan; raise it for a longer scan
 
 f = -18*'t^4 - 36*'t^3 + 54*'t^2 + 72*'t + 9;
 aa = -18; bb = -36; cc = 54; dd = 72; qq = 3;
@@ -194,7 +194,7 @@ print("      direct search on the degree-8 model, and the square test on E(Q) --
 print("      agree, and the dictionary b = (A^4-4A^2B+2B^2+4A-3)/3 returns");
 print("      exactly E026(c)'s list b = -75, -3, 5, 96 (plus the degenerate");
 print("      b = 0, outside the family's range b < -1 or b > 2).");
-print("  [E: |n| <= 400] Every solution has |n| <= 2.  C_4 also carries rational");
+printf("  [E: |n| <= %d] Every solution has |n| <= 2.  C_4 also carries rational\n", NMAX);
 print("      points with NON-INTEGRAL b, e.g. (A,B) = (-123/23, 5931/529) with");
 print("      b = -22168640/279841; these are genuine points of the curve but are");
 print("      arithmetically irrelevant, since the family needs b in Z.");

@@ -117,7 +117,7 @@ print("(5) THE DESIGN THAT CLOSES");
 info("With h_ell = 0 for every odd ell, the equations at the rational points are epsilon^{-1} theta(x_i) = B(x_i) - h_2(x_i), where B = diag(B_1, B_2) is known from SageMath's p-adic heights on the two quotients (E096) and h_2 takes one value per component of Gamma_2 reached by C(Q_2).");
 info("Ten affine rational points against 1 + (number of h_2-classes) unknowns is over-determined unless Gamma_2 has an implausible number of vertices, so epsilon comes out WITH a consistency check -- and the check is sharp, because epsilon is predicted to be 1 or 2 and nothing else.  A non-integral answer would refute the setup.");
 info("This is BDMTV2023's own method for C_188 (they solved for kappa = (4/3) log_3(2) exactly this way).  It is available here and not for C_4 because B is fully known here and (B5) blocks it there.");
-info("SCOPE: this is a full Phase 4-5 run on a new curve -- Tuitman model, correspondence from the bielliptic involution, (22), the Hodge side, theta at ten points -- i.e. a session of its own.  E100 is the design and the curve; the run is next.");
+info("SCOPE: the run itself -- Tuitman model, correspondence from the bielliptic involution, (22), the Hodge side, theta at ten points -- is check-biell-eps.sage (E101).  E100 is the design and the curve.");
 
 print("========================================================================");
 print("E100 GATE: ", if(FAIL == 0, "GREEN", "*** RED ***"), "   (", FAIL, " failures)");

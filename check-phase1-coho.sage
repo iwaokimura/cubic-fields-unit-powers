@@ -1,6 +1,6 @@
-# check-phase1-coho.sage --- E048 Phase 1 GATE.
+# check-phase1-coho.sage --- E048: the cohomology basis, GATE.
 #
-# The gate, as the plan states it: on hyperelliptic input the genus and dim H^1
+# The gate: on hyperelliptic input the genus and dim H^1
 # agree with Sage, and for C_4 the cohomology basis has size 2g = 6.
 #
 # What is checked here, per curve:
@@ -77,7 +77,7 @@ def one(label, Qxy, g):
 
 
 def main():
-    print("=== check-phase1-coho.sage --- E048 Phase 1 gate ===")
+    print("=== check-phase1-coho.sage --- E048 gate ===")
     print("")
     allok = True
     for label, Qxy, g in CURVES:
@@ -89,7 +89,7 @@ def main():
         print("")
         sys.stdout.flush()
     print("=" * 72)
-    print("PHASE 1 GATE: %s" % ("GREEN" if allok else "*** RED ***"))
+    print("E048 GATE: %s" % ("GREEN" if allok else "*** RED ***"))
     sys.stdout.flush()
 
 

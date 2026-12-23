@@ -1,4 +1,4 @@
-# check-phase3-bad.sage --- E062 (E048 Phase 3) GATE, part 3.
+# check-phase3-bad.sage --- E062: integrals at very bad points, part 3.
 #
 # Local coordinates and tiny integrals at VERY BAD points -- the points where
 # r(x) = 0, which E060 and E061 refused -- both over Q_p and over the totally

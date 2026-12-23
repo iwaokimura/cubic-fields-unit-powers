@@ -4,7 +4,7 @@
 # BLOCKER (B2) of E088.  E087 assumed
 #       h(A_Z(b,x)) = q(AJ_b(x)),      q a quadratic form,
 # i.e. a PURELY QUADRATIC dependence on the Abel-Jacobi image.  That assumption
-# was never checked, and the whole of Phase 5 rests on it.  This gate settles it
+# was never checked, and the whole height system rests on it.  This gate settles it
 # from the source and then measures the two things that follow.
 #
 # THE DERIVATION (published version, Ann. of Math. 189 (2019), NOT arXiv v1).
@@ -202,7 +202,7 @@ def main():
           "is thus -%s times the paper's; every term of the quadratic Chabauty "
           "equation is homogeneous of degree 1 in Z, so this is a global "
           "normalisation and nothing more -- PROVIDED h_2 and h_3 use the same "
-          "one (see Next Steps)" % (lam, lam))
+          "one" % (lam, lam))
     Mmat = TR.transpose()
     info("M := (top-right block)^T = %s" % [list(r) for r in Mmat.rows()])
 

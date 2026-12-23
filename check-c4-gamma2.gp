@@ -191,7 +191,7 @@ print("(6) WHAT REMAINS");
 info("Gamma_2 itself: the components of the special fibre of a regular semistable model over a ramified K/Q_2, their intersection matrix, the edge lengths, mu_F, and j_{Gamma_2} normalised by j(red b) = 0.");
 info("What group (2) contributes: K must contain sqrt(2) -- two sheets sit at v(z) = 1/2 for every t, exactly -- and 2^(1/3), the branch depth, so e >= 6.  BDMTV2023 needed K = Q_2(2^(1/3)) for C_188; we need one quadratic step more, because C_4 -> E is itself a WILD double cover at 2.");
 info("What groups (2)-(4) contribute to Upsilon: C_4(Q_2) is confined to t = 0, to v_2(t) = 0, to v_2(t) = 1 with t = 6 mod 8, and to v_2(t) odd and at least 3.  Non-integral t and even v_2(t) >= 2 are EMPTY.  So the vertex of Gamma_2 that BDMTV2023's C_188 reached through non-integral x -- the third value of its j -- has no analogue here that a rational point could see.");
-info("What is NOT in hand: the components, hence j_{Gamma_2}, hence the split of E092's c_2 into h_2(0,0) and h_2(-2,6).  E093's c_2 = -(3/4)D is INDEPENDENT of that split; only the split is [P].  The next step is the blow-up itself, over K, starting from the two exact strata of group (2) and the mod-8 stratification of groups (2) and (3).");
+info("What is NOT in hand: the components, hence j_{Gamma_2}, hence the split of E092's c_2 into h_2(0,0) and h_2(-2,6).  E093's c_2 = -(3/4)D is INDEPENDENT of that split; only the split is [P].  A blow-up computation over K would start from the two exact strata of group (2) and the mod-8 stratification of groups (2) and (3).");
 print("========================================================================");
 print("E095 GATE: ", if(FAIL == 0, "GREEN", "*** RED ***"), "   (", FAIL, " failures)");
 quit;

@@ -2,7 +2,7 @@
 ## Prym.  Everything here is local (SageMath function fields) and exact: group
 ## operations and equality tests in finite groups, no regulator, no floating point.
 ##
-## THE PLAN THIS SCRIPT WAS WRITTEN TO EXECUTE (E044 Next Step (i)).  iota is
+## THE APPROACH (E044).  iota is
 ## (t,w) -> (t,-w), so for a rational point (t0,w0) with w0 != 0 the class
 ##        D(t0,w0) = [(t0,w0) - (t0,-w0)]
 ## satisfies iota D = -D and lies in the Prym P.  The rational points of C_4 are
@@ -13,7 +13,7 @@
 ##
 ## WHAT ACTUALLY HAPPENS.  They are not independent: modulo every good prime
 ## tested, D_3 = D_1 + D_2 and 2 D_1 + 4 D_2 = 0.  The three classes span rank 1,
-## not 2, so the plan fails and E038(e) stays unproved -- and, since classical
+## not 2, so this approach fails and E038(e) stays unproved -- and, since classical
 ## Chabauty needs rank Jac(C_4)(Q) = 1 + rank P(Q) < g = 3, i.e. rank P(Q) <= 1,
 ## the possibility that classical Chabauty DOES apply is not excluded.
 ##
